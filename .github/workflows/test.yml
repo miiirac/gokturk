@@ -1,4 +1,4 @@
-# Her PR'da ve main'e her push'ta testler (node --test tests/). Bağımlılık yok.
+# Her PR'da ve main'e her push'ta testler (node --test). Bağımlılık yok.
 name: test
 on:
   push:
@@ -12,4 +12,4 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
-      - run: node --test tests/
+      - run: node --test
