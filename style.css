@@ -1,0 +1,32 @@
+/* miiirac.dev'in "gece kâğıdı" paleti: sıcak koyu zemin, krem yazı, mavi yalnızca vurgu */
+:root {
+  --bg: #1a1917;
+  --ink: #ece6d8;
+  --mute: #a49e8f;
+  --rule: #34312b;
+  --acc: #8ea2e6;
+  --serif: Fraunces, Georgia, serif;
+  --ot: 'Noto Sans Old Turkic', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--ink); font: 1rem/1.6 Inter, system-ui, sans-serif; }
+main { max-width: 44rem; margin: 0 auto; padding: 4rem clamp(1rem, 5vw, 3rem); display: grid; gap: 1.5rem; }
+
+h1 { font: 600 clamp(2.2rem, 6vw, 3.2rem)/1.1 var(--serif); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 1rem; }
+h1 .ot { font: .8em var(--ot); color: var(--acc); }
+.lead, label, footer { color: var(--mute); }
+label { display: block; margin-bottom: .4rem; font-size: .9rem; }
+
+textarea { width: 100%; min-height: 7rem; resize: vertical; font: inherit; color: var(--ink); background: none; border: 1px solid var(--rule); border-radius: 6px; padding: .75rem 1rem; }
+.out { display: block; min-height: 5rem; padding: 1rem 0; border-block: 1px solid var(--rule); white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1.25rem; }
+.out.ot { font: 2rem/1.7 var(--ot); }
+
+.actions { display: flex; gap: .75rem; }
+button { font: 500 .85rem Inter, system-ui, sans-serif; color: var(--acc); background: none; border: 1px solid var(--acc); border-radius: 4px; padding: .4rem .9rem; cursor: pointer; }
+button:hover:not(:disabled) { color: var(--ink); border-color: var(--ink); }
+button:disabled { opacity: .4; cursor: default; }
+textarea:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+footer { font-size: .85rem; }
+footer a { color: var(--acc); }

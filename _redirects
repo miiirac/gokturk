@@ -1,0 +1,4 @@
+# Repoda duran ama sitede yayınlanmaması gereken dosyalar. Pages 404 kuralını desteklemiyor; ana sayfaya gönderilir.
+/tests/* / 302
+/.github/* / 302
+/CLAUDE.md / 302

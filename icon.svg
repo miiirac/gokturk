@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 𐰋 (ince b) harfi; renkler miiirac.dev'in gece kâğıdı paletinden -->
+  <rect width="64" height="64" rx="12" fill="#1a1917"/>
+  <path d="M18 50 L44 24 L32 12 L20 24 L46 50" fill="none" stroke="#ece6d8" stroke-width="6" stroke-linejoin="miter"/>
+</svg>

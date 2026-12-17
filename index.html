@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Göktürk çevirici</title>
+  <meta name="description" content="Türkçe metni Göktürk (Orhun) alfabesine, Göktürk metni Latin harflerine çevirir.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500&family=Noto+Sans+Old+Turkic&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Göktürk <span class="ot" dir="rtl" aria-hidden="true">𐰏𐰇𐰚𐱅𐰇𐰼𐰚</span></h1>
+    <p class="lead">Türkçe yazdıkça Göktürk harflerine çevrilir. Göktürk metni yapıştırırsan Latin harflerine döner.</p>
+
+    <div>
+      <label for="girdi">Türkçe yaz ya da Göktürk metni yapıştır</label>
+      <textarea id="girdi" spellcheck="false">Ey Türk gençliği</textarea>
+    </div>
+    <output id="cikti" class="out" for="girdi" aria-live="polite"></output>
+    <div class="actions">
+      <button type="button" id="kopyala">Kopyala</button>
+      <button type="button" id="indir">PNG indir</button>
+    </div>
+
+    <footer>
+      Bütün ünlüler yazılır; eski yazıtlardaki kısaltmalar uygulanmaz. Geri çeviri yaklaşık bir okumadır.
+      · <a href="https://miiirac.dev">miiirac.dev</a>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { toGokturk, toLatin } from './ceviri.js';
+    const $ = s => document.querySelector(s);
+    const girdi = $('#girdi'), cikti = $('#cikti'), kopyala = $('#kopyala'), indir = $('#indir');
+    const OT = /[\u{10C00}-\u{10C4F}]/u;
+
+    function cevir() {
+      const geri = OT.test(girdi.value);
+      cikti.value = geri ? toLatin(girdi.value) : toGokturk(girdi.value);
+      cikti.dir = geri ? 'ltr' : 'rtl';
+      cikti.classList.toggle('ot', !geri);
+      kopyala.disabled = indir.disabled = !cikti.value.trim();
+    }
+    girdi.addEventListener('input', cevir);
+    cevir();
+
+    const flash = (btn, text) => { const old = btn.textContent; btn.textContent = text; setTimeout(() => (btn.textContent = old), 1500); };
+
+    kopyala.addEventListener('click', () => navigator.clipboard.writeText(cikti.value)
+      .then(() => flash(kopyala, 'Kopyalandı'), () => flash(kopyala, 'Kopyalanamadı')));
+
+    indir.addEventListener('click', async () => {
+      const css = getComputedStyle(document.documentElement);
+      const font = '56px "Noto Sans Old Turkic", Inter, sans-serif', W = 1200, P = 64, LH = 84;
+      await document.fonts.load(font, cikti.value);
+      const c = document.createElement('canvas'), x = c.getContext('2d');
+      const rtl = cikti.dir === 'rtl', sep = rtl ? ':' : ' ';
+      x.font = font;
+      // satırları kelime kelime kaydır; sığmayan tek kelime kendi satırında taşar
+      const lines = cikti.value.split('\n').flatMap(p => p.split(sep).reduce((ls, w) => {
+        const t = ls.at(-1) ? ls.at(-1) + sep + w : w;
+        if (!ls.at(-1) || x.measureText(t).width <= W - 2 * P) ls[ls.length - 1] = t; else ls.push(w);
+        return ls;
+      }, ['']));
+      c.width = W; c.height = 2 * P + lines.length * LH; // boyut değişince bağlam sıfırlanır, ayarlar aşağıda
+      x.fillStyle = css.getPropertyValue('--bg'); x.fillRect(0, 0, W, c.height);
+      Object.assign(x, { font, fillStyle: css.getPropertyValue('--ink'), direction: rtl ? 'rtl' : 'ltr', textAlign: 'start', textBaseline: 'middle' });
+      lines.forEach((l, i) => x.fillText(l, rtl ? W - P : P, P + LH * i + LH / 2));
+      c.toBlob(b => {
+        if (!b) return flash(indir, 'Metin çok uzun'); // canvas boyut sınırı aşıldı
+        const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(b), download: 'gokturk.png' });
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      });
+    });
+  </script>
+</body>
+</html>
