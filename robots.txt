@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gokturk.miiirac.dev/sitemap.xml

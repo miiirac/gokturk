@@ -1,4 +1,4 @@
-# Her PR'da ve main'e her push'ta testler (node --test). Bağımlılık yok.
+# Her PR'da ve main'e her push'ta testler (node --test) ve üretilen sayfaların güncelliği. Bağımlılık yok.
 name: test
 on:
   push:
@@ -13,3 +13,5 @@ jobs:
         with:
           node-version: 24
       - run: node --test
+      # commit edilen sayfalar build çıktısıyla aynı olmalı (yeni sayfa da commit edilmiş olmalı)
+      - run: node build.mjs && git status --porcelain && test -z "$(git status --porcelain)"
