@@ -1,7 +1,7 @@
 // Build betiği: şablon, yer tutucular, üretilen sayfalar
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parcala, genislet, sayfa, build, alfabeTablosu } from '../build.mjs';
@@ -49,4 +49,11 @@ test('alfabe tablosu ceviri.js harflerinin hepsini içerir', () => {
 
 test('<!-- alfabe-tablosu --> yer tutucusu tabloyla değişir', () => {
   assert.equal(genislet('<!-- alfabe-tablosu -->').html, alfabeTablosu());
+});
+
+test('içerik sayfaları üretilir; isim yazma sayfası çeviriciyi taşır', () => {
+  const [d] = geciciBuild();
+  for (const s of ['gokturk-alfabesi', 'gokturkce-isim-yazma', 'orhun-yazitlari'])
+    assert.ok(existsSync(join(d, s, 'index.html')), s);
+  assert.ok(readFileSync(join(d, 'gokturkce-isim-yazma/index.html'), 'utf8').includes('src="/app.js"'));
 });

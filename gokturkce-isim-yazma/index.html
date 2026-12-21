@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Göktürkçe İsim Yazma: Adını Orhun Harfleriyle Yaz · Göktürk çevirici</title>
+  <meta name="description" content="Adını yaz, Göktürk (Orhun) harfleriyle anında gör; kopyala ya da PNG olarak indir. Örnek isimler ve isim yazarken dikkat edilecekler.">
+  <link rel="canonical" href="https://gokturk.miiirac.dev/gokturkce-isim-yazma/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:url" content="https://gokturk.miiirac.dev/gokturkce-isim-yazma/">
+  <meta property="og:title" content="Göktürkçe İsim Yazma: Adını Orhun Harfleriyle Yaz">
+  <meta property="og:description" content="Adını yaz, Göktürk (Orhun) harfleriyle anında gör; kopyala ya da PNG olarak indir. Örnek isimler ve isim yazarken dikkat edilecekler.">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500&family=Noto+Sans+Old+Turkic&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <nav aria-label="Site">
+      <a href="/">Çevirici</a>
+      <a href="/gokturk-alfabesi/">Alfabe</a>
+      <a href="/gokturkce-isim-yazma/" aria-current="page">İsim yazma</a>
+      <a href="/orhun-yazitlari/">Orhun Yazıtları</a>
+    </nav>
+
+    <h1>Göktürkçe İsim Yazma</h1>
+    <p class="lead">Adını aşağıya yaz, Göktürk harfleriyle karşına çıksın. Sonucu kopyalayabilir, PNG olarak indirebilir ya da bağlantısını paylaşabilirsin.</p>
+
+    <div>
+      <label for="girdi">Türkçe yaz ya da Göktürk metni yapıştır</label>
+      <textarea id="girdi" spellcheck="false">Ey Türk gençliği</textarea>
+    </div>
+    <output id="cikti" class="out" for="girdi" aria-live="polite"></output>
+    <div class="actions">
+      <button type="button" id="kopyala">Kopyala</button>
+      <button type="button" id="indir">PNG indir</button>
+      <button type="button" id="paylas">Bağlantıyı kopyala</button>
+    </div>
+
+    <section>
+      <h2>Örnek isimler</h2>
+      <ul class="isimler">
+        <li>Ayşe <span class="ot" dir="rtl">𐰀𐰖𐱁𐰀</span></li>
+        <li>Zeynep <span class="ot" dir="rtl">𐰔𐰀𐰘𐰤𐰀𐰯</span></li>
+        <li>Elif <span class="ot" dir="rtl">𐰀𐰠𐰃𐰯</span></li>
+        <li>Ece <span class="ot" dir="rtl">𐰀𐰲𐰀</span></li>
+        <li>Deniz <span class="ot" dir="rtl">𐰓𐰀𐰤𐰃𐰔</span></li>
+        <li>Emre <span class="ot" dir="rtl">𐰀𐰢𐰼𐰀</span></li>
+        <li>Mustafa <span class="ot" dir="rtl">𐰢𐰆𐰽𐱃𐰀𐰯𐰀</span></li>
+        <li>Burak <span class="ot" dir="rtl">𐰉𐰆𐰺𐰀𐰴</span></li>
+        <li>Mehmet <span class="ot" dir="rtl">𐰢𐰀𐰚𐰢𐰀𐱅</span></li>
+        <li>Can <span class="ot" dir="rtl">𐰲𐰀𐰣</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>İsim yazarken bilmen gerekenler</h2>
+      <ul>
+        <li>Göktürk yazısı sağdan sola okunur; adın son harfi en solda durur.</li>
+        <li>Göktürkçede c, f, h, v, j ve ğ yoktur. Bu harfler en yakın sesle yazılır: <em>Can</em> “Çan”, <em>Elif</em> “Elip”, <em>Mehmet</em> “Mekmet” gibi yazılır.</li>
+        <li>Aynı ses, adındaki ünlülere göre farklı harfle yazılabilir. <em>Burak</em>'taki r ile <em>Emre</em>'deki r farklı harflerdir; biri kalın, biri ince ünlüyle kullanılır.</li>
+        <li>a ile e, ı ile i, o ile u, ö ile ü aynı harfle yazılır. Bu yüzden iki farklı isim Göktürk harfleriyle aynı görünebilir.</li>
+      </ul>
+      <p>Dövme ya da kazıma gibi kalıcı bir iş için yazımı bir uzmana da göstermeni öneririz: bu çevirici günümüz Türkçesini bütün ünlüleriyle ve sadeleştirilmiş kurallarla yazar, yazıtlardaki yazımı birebir taklit etmez. Ayrıntılar <a href="/gokturk-alfabesi/">Göktürk Alfabesi</a> sayfasında.</p>
+    </section>
+
+    <footer>
+      Bütün ünlüler yazılır; eski yazıtlardaki kısaltmalar uygulanmaz. Geri çeviri yaklaşık bir okumadır.
+      · <a href="https://miiirac.dev">miiirac.dev</a>
+    </footer>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
