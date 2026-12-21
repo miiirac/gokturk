@@ -24,7 +24,17 @@
     <div class="actions">
       <button type="button" id="kopyala">Kopyala</button>
       <button type="button" id="indir">PNG indir</button>
+      <button type="button" id="paylas">Bağlantıyı kopyala</button>
     </div>
+
+    <details class="alfabe">
+      <summary>Alfabe</summary>
+      <table>
+        <thead><tr><th scope="col">Ses</th><th scope="col">Kalın <small>(a ı o u ile)</small></th><th scope="col">İnce <small>(e i ö ü ile)</small></th></tr></thead>
+        <tbody id="harfler"></tbody>
+      </table>
+      <p id="yakin"></p>
+    </details>
 
     <footer>
       Bütün ünlüler yazılır; eski yazıtlardaki kısaltmalar uygulanmaz. Geri çeviri yaklaşık bir okumadır.
@@ -33,25 +43,44 @@
   </main>
 
   <script type="module">
-    import { toGokturk, toLatin } from './ceviri.js';
+    import { toGokturk, toLatin, V, PAIR, ONE, SUB } from './ceviri.js';
     const $ = s => document.querySelector(s);
-    const girdi = $('#girdi'), cikti = $('#cikti'), kopyala = $('#kopyala'), indir = $('#indir');
+    const girdi = $('#girdi'), cikti = $('#cikti'), kopyala = $('#kopyala'), indir = $('#indir'), paylas = $('#paylas');
     const OT = /[\u{10C00}-\u{10C4F}]/u;
+
+    // paylaşılan bağlantı: metin # sonrasında durur, sunucuya gitmez
+    if (location.hash.length > 1) try { girdi.value = decodeURIComponent(location.hash.slice(1)); } catch {} // bozuk bağlantıda örnek metin kalır
 
     function cevir() {
       const geri = OT.test(girdi.value);
       cikti.value = geri ? toLatin(girdi.value) : toGokturk(girdi.value);
       cikti.dir = geri ? 'ltr' : 'rtl';
       cikti.classList.toggle('ot', !geri);
-      kopyala.disabled = indir.disabled = !cikti.value.trim();
+      kopyala.disabled = indir.disabled = paylas.disabled = !cikti.value.trim();
     }
-    girdi.addEventListener('input', cevir);
+    girdi.addEventListener('input', () => {
+      history.replaceState(null, '', girdi.value ? '#' + encodeURIComponent(girdi.value) : location.pathname);
+      cevir();
+    });
     cevir();
 
     const flash = (btn, text) => { const old = btn.textContent; btn.textContent = text; setTimeout(() => (btn.textContent = old), 1500); };
+    const kopyalaBtn = (btn, metin) => navigator.clipboard.writeText(metin)
+      .then(() => flash(btn, 'Kopyalandı'), () => flash(btn, 'Kopyalanamadı'));
 
-    kopyala.addEventListener('click', () => navigator.clipboard.writeText(cikti.value)
-      .then(() => flash(kopyala, 'Kopyalandı'), () => flash(kopyala, 'Kopyalanamadı')));
+    kopyala.addEventListener('click', () => kopyalaBtn(kopyala, cikti.value));
+    paylas.addEventListener('click', () => kopyalaBtn(paylas, location.origin + location.pathname + '#' + encodeURIComponent(girdi.value)));
+
+    // alfabe tablosu ceviri.js'deki kurallardan üretilir; aynı harfe giden sesler bir satırda
+    const grupla = o => Object.entries(o).reduce((m, [ses, h]) => m.set(h, [...(m.get(h) ?? []), ses]), new Map());
+    const ot = h => `<td class="ot">${h}</td>`;
+    $('#harfler').innerHTML = [
+      ...[...grupla(V)].map(([h, s]) => `<tr><th scope="row">${s.join(', ')}</th><td class="ot" colspan="2">${h}</td></tr>`),
+      ...Object.entries(PAIR).map(([s, [k, i]]) => `<tr><th scope="row">${s}</th>${ot(k)}${ot(i)}</tr>`),
+      ...[...grupla(ONE)].map(([h, s]) => `<tr><th scope="row">${s.join(', ')}</th><td class="ot" colspan="2">${h}</td></tr>`),
+    ].join('');
+    $('#yakin').textContent = 'Göktürkçede olmayan harfler en yakın sesle yazılır: '
+      + Object.entries(SUB).map(([a, b]) => `${a} → ${b}`).join(', ') + '.';
 
     indir.addEventListener('click', async () => {
       const css = getComputedStyle(document.documentElement);

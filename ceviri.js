@@ -55,3 +55,6 @@ function latinWord(w) {
 }
 
 export const toLatin = text => text.replace(/[\u{10C00}-\u{10C4F}]+/gu, latinWord).replaceAll(':', ' ');
+
+// sayfadaki alfabe tablosu için
+export { V, PAIR, ONE, SUB };
