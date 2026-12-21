@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { toGokturk } from './ceviri.js';
+import { toGokturk, V, PAIR, ONE, SUB } from './ceviri.js';
 
 export const SITE = 'https://gokturk.miiirac.dev';
 const KOK = dirname(fileURLToPath(import.meta.url));
@@ -27,6 +27,24 @@ const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&
 
 export const adres = slug => SITE + (slug === 'index' ? '/' : `/${slug}/`);
 
+// aynı harfe giden sesler tek satırda; kalın/ince çiftleri iki sütunda
+export function alfabeTablosu() {
+  const grupla = o => [...Object.entries(o).reduce((m, [ses, h]) => m.set(h, [...(m.get(h) ?? []), ses]), new Map())];
+  const tek = ([h, s]) => `<tr><th scope="row">${s.join(', ')}</th><td class="ot" colspan="2">${h}</td></tr>`;
+  const satirlar = [
+    ...grupla(V).map(tek),
+    ...Object.entries(PAIR).map(([s, [k, i]]) => `<tr><th scope="row">${s}</th><td class="ot">${k}</td><td class="ot">${i}</td></tr>`),
+    ...grupla(ONE).map(tek),
+  ];
+  return `<table>
+  <thead><tr><th scope="col">Ses</th><th scope="col">Kalın <small>(a ı o u ile)</small></th><th scope="col">İnce <small>(e i ö ü ile)</small></th></tr></thead>
+  <tbody>
+    ${satirlar.join('\n    ')}
+  </tbody>
+</table>
+<p>Göktürkçede olmayan harfler en yakın sesle yazılır: ${Object.entries(SUB).map(([a, b]) => `${a} → ${b}`).join(', ')}.</p>`;
+}
+
 export function parcala(metin, dosya) {
   const m = metin.match(/^<!-- baslik: (.+?) \| aciklama: (.+?) -->\r?\n/);
   if (!m) throw new Error(dosya + ': meta yorumu yok');
@@ -37,6 +55,7 @@ export function genislet(govde) {
   const cevirici = govde.includes('<!-- cevirici -->');
   const html = govde
     .replace('<!-- cevirici -->', CEVIRICI)
+    .replace('<!-- alfabe-tablosu -->', () => alfabeTablosu())
     .replace(/\{\{gt:(.+?)\}\}/g, (_, t) => `<span class="ot" dir="rtl">${toGokturk(t)}</span>`);
   return { html, cevirici };
 }

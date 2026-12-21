@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { parcala, genislet, sayfa, build } from '../build.mjs';
+import { parcala, genislet, sayfa, build, alfabeTablosu } from '../build.mjs';
+import { V, PAIR, ONE } from '../ceviri.js';
 
 const geciciBuild = () => { const d = mkdtempSync(join(tmpdir(), 'gt-')); return [d, build(d)]; };
 
@@ -38,4 +39,14 @@ test('build: her sayfada tek h1, başlık, açıklama, canonical; sitemap hepsin
 test("ana sayfa çeviriciyi ve app.js'i taşır", () => {
   const [d] = geciciBuild(), h = readFileSync(join(d, 'index.html'), 'utf8');
   for (const s of ['id="girdi"', 'id="paylas"', 'src="/app.js"']) assert.ok(h.includes(s), s);
+});
+
+test('alfabe tablosu ceviri.js harflerinin hepsini içerir', () => {
+  const t = alfabeTablosu();
+  for (const h of [...Object.values(V), ...Object.values(PAIR).flat(), ...Object.values(ONE)]) assert.ok(t.includes(h), h);
+  assert.match(t, /c → ç/);
+});
+
+test('<!-- alfabe-tablosu --> yer tutucusu tabloyla değişir', () => {
+  assert.equal(genislet('<!-- alfabe-tablosu -->').html, alfabeTablosu());
 });
