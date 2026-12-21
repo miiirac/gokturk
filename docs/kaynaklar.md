@@ -19,7 +19,7 @@ Sitede yayınlanmaz (`/docs/*` yönlendirmede). Sayfalardaki her olgu buradan.
 | Bilge Kağan yazıtı | 735 | W1, W2 |
 | Tonyukuk yazıtı | ~716, Orhun'un daha doğusunda; kaynaklarda 716–735 arası değerler var | W2 (çelişki: Türkçe kaynaklarda 720–735) |
 | Kül Tigin / Bilge Kağan yaşamı | 684–731 / 683–734 | W1 |
-| Yazıtları yazan | Yollıg Tigin (Kül Tigin ve Bilge Kağan yazıtları) | W1 |
+| Yazıtları yazan | Yollıg Tigin; W1 'oğlu', Türkçe arama özeti 'yeğeni' diyor — akrabalık belirsiz | W1 |
 | Bulunuş | 1889, Nikolay Yadrintsev'in seferi | W1, W2 |
 | Çözümleme | Vilhelm Thomsen, 1893; Türkçe kaynaklarda 15 Aralık 1893 Danimarka Kraliyet Akademisi | W1, W2 (tarih yalnız Türkçe arama özetinde) |
 | Yayın | Radloff yayımladı (W1, W2; yıl vermiyor); Thomsen'in Fransızca çevirisi 1899 | W1 |
