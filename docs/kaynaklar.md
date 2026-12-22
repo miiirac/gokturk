@@ -45,3 +45,12 @@ Sitede yayınlanmaz (`/docs/*` yönlendirmede). Sayfalardaki her olgu buradan.
 ## Görseller
 
 - `imza.svg`: Wikimedia Commons, "File:Signature of Mustafa Kemal Atatürk.svg" (https://commons.wikimedia.org/wiki/File:Signature_of_Mustafa_Kemal_Atat%C3%BCrk.svg). Kamu malı; vektörleyen Ichwan Palongengi. 2026-12-22'de indirildi, 13.508 bayt, betik içermiyor.
+
+## Günün bilgisi (`bilgiler.js`)
+
+2026-12-22'de okunan İngilizce Wikipedia sayfaları; her bilgi sayfada doğrudan geçen bir cümleye dayanır, metin bizim:
+Orkhon inscriptions, Old Turkic script, Göktürks, First Turkic Khaganate, Second Turkic Khaganate, Tonyukuk inscriptions, Yenisei inscriptions, Bilge Qaghan, Kül Tigin, Tonyukuk, Bumin Qaghan, Istämi, Ötüken, Tengri.
+
+Çelişki ya da belirsizlik olup metne yazılanlar: "demirci köle" sözünün anlamı, "Kök"ün anlamı, Tujue adının açıklaması ("rivayete göre"), Kül/Köl okunuşu, Yenisey yazıtlarının tarihi, Çin kaynaklarının yazı konusunda çelişmesi, Ötüken'in sınırları.
+
+Alınmayanlar: Bilge Kağan'ın zehirlenmesi (tek makaleye dayanıyor), doğu–batı bölünmesinin tarihi (sayfalarda 581, 603 farklı), yazıt sayısı (200 ile 253 çelişiyor), alfabedeki harf sayısı (sayfa vermiyor), Azerbaycan 5 manat (bölüm "tartışmalı" etiketli), Tonyukuk'un doğum yeri (sayfa ile yazıt çelişiyor).
