@@ -59,7 +59,6 @@ blockquote { border-left: 2px solid var(--acc); padding-left: 1rem; display: gri
 .sayfa { display: grid; grid-template-columns: minmax(0, 44rem) 17rem; gap: 3.5rem; justify-content: center; padding: 4rem clamp(1rem, 5vw, 3rem); }
 aside { position: sticky; top: 2rem; align-self: start; display: grid; gap: 2rem; }
 .bilgi { border: 1px solid var(--rule); border-radius: 8px; padding: 1.25rem; display: grid; gap: .6rem; background: var(--kutu); }
-.bilgi:empty { display: none; }
 .bilgi .etiket { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--acc); display: flex; justify-content: space-between; gap: .5rem; }
 .bilgi h3 { font: 600 1.15rem/1.25 var(--serif); }
 .bilgi p { font-size: .92rem; }

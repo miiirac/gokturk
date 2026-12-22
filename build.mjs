@@ -4,6 +4,7 @@ import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { toGokturk, V, PAIR, ONE, SUB } from './ceviri.js';
+import { BILGILER, bilgiHtml, esc } from './bilgiler.js';
 
 export const SITE = 'https://gokturk.miiirac.dev';
 const KOK = dirname(fileURLToPath(import.meta.url));
@@ -25,8 +26,6 @@ const CEVIRICI = `<div>
 
 // şimdilik süs; Task 4'te yazıt metniyle değişebilir
 const MOTIF = '𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · '.repeat(10).trim();
-
-const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 export const adres = slug => SITE + (slug === 'index' ? '/' : `/${slug}/`);
 
@@ -102,13 +101,16 @@ ${html.replace(/^(?=.)/gm, '      ')}
       </footer>
     </main>
     <aside aria-label="Günün bilgisi ve imza">
-      <section class="bilgi" id="gunun-bilgisi"></section>
+      <section class="bilgi" id="gunun-bilgisi">
+${bilgiHtml(BILGILER[0]).replace(/^/gm, '        ')}
+      </section>
       <figure class="imza">
         <img src="/imza.svg" alt="Mustafa Kemal Atatürk'ün imzası" width="572" height="205">
         <figcaption>Mustafa Kemal Atatürk</figcaption>
       </figure>
     </aside>
   </div>
+  <script type="module" src="/gunun-bilgisi.js"></script>
 ${cevirici ? '  <script type="module" src="/app.js"></script>\n' : ''}${ANALYTICS_TOKEN ? `  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${ANALYTICS_TOKEN}"}'></script>\n` : ''}</body>
 </html>
 `;

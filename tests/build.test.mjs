@@ -65,3 +65,13 @@ test('her sayfada yan sütun ve imza var', () => {
     for (const parca of ['<aside', 'src="/imza.svg"', 'class="motif"']) assert.ok(h.includes(parca), `${f}: ${parca}`);
   }
 });
+
+test('ilk bilgi HTML\'de, günün bilgisi betiği yüklenir', async () => {
+  const { BILGILER, esc } = await import('../bilgiler.js');
+  const [, yazilan] = geciciBuild();
+  for (const f of yazilan.filter(f => f.endsWith('.html'))) {
+    const h = readFileSync(f, 'utf8');
+    assert.ok(h.includes(esc(BILGILER[0].baslik)), f);
+    assert.ok(h.includes('src="/gunun-bilgisi.js"'), f);
+  }
+});
