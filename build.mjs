@@ -23,6 +23,9 @@ const CEVIRICI = `<div>
   <button type="button" id="paylas">Bağlantıyı kopyala</button>
 </div>`;
 
+// şimdilik süs; Task 4'te yazıt metniyle değişebilir
+const MOTIF = '𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · '.repeat(10).trim();
+
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 export const adres = slug => SITE + (slug === 'index' ? '/' : `/${slug}/`);
@@ -63,7 +66,7 @@ export function genislet(govde) {
 export function sayfa({ slug, baslik, aciklama, govde }) {
   const { html, cevirici } = genislet(govde);
   const title = slug === 'index' ? baslik : `${baslik} · Göktürk çevirici`;
-  const nav = NAV.map(([s, ad]) => `<a href="${s === 'index' ? '/' : `/${s}/`}"${s === slug ? ' aria-current="page"' : ''}>${ad}</a>`).join('\n      ');
+  const nav = NAV.map(([s, ad]) => `<a href="${s === 'index' ? '/' : `/${s}/`}"${s === slug ? ' aria-current="page"' : ''}>${ad}</a>`).join('\n        ');
   return `<!doctype html>
 <html lang="tr">
 <head>
@@ -84,18 +87,28 @@ export function sayfa({ slug, baslik, aciklama, govde }) {
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <main>
-    <nav aria-label="Site">
-      ${nav}
-    </nav>
+  <div class="motif" aria-hidden="true">${MOTIF}</div>
+  <div class="sayfa">
+    <main>
+      <nav aria-label="Site">
+        ${nav}
+      </nav>
 
-${html.replace(/^(?=.)/gm, '    ')}
+${html.replace(/^(?=.)/gm, '      ')}
 
-    <footer>
-      Bütün ünlüler yazılır; eski yazıtlardaki kısaltmalar uygulanmaz. Geri çeviri yaklaşık bir okumadır.
-      · <a href="https://miiirac.dev">miiirac.dev</a>
-    </footer>
-  </main>
+      <footer>
+        Bütün ünlüler yazılır; eski yazıtlardaki kısaltmalar uygulanmaz. Geri çeviri yaklaşık bir okumadır.
+        · <a href="https://miiirac.dev">miiirac.dev</a>
+      </footer>
+    </main>
+    <aside aria-label="Günün bilgisi ve imza">
+      <section class="bilgi" id="gunun-bilgisi"></section>
+      <figure class="imza">
+        <img src="/imza.svg" alt="Mustafa Kemal Atatürk'ün imzası" width="572" height="205">
+        <figcaption>Mustafa Kemal Atatürk</figcaption>
+      </figure>
+    </aside>
+  </div>
 ${cevirici ? '  <script type="module" src="/app.js"></script>\n' : ''}${ANALYTICS_TOKEN ? `  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${ANALYTICS_TOKEN}"}'></script>\n` : ''}</body>
 </html>
 `;

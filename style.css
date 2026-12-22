@@ -5,13 +5,15 @@
   --mute: #a49e8f;
   --rule: #34312b;
   --acc: #8ea2e6;
+  --kutu: #201e1b;
+  --motif: #4a4539;
   --serif: Fraunces, Georgia, serif;
   --ot: 'Noto Sans Old Turkic', sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { background: var(--bg); color: var(--ink); font: 1rem/1.6 Inter, system-ui, sans-serif; }
-main { max-width: 44rem; margin: 0 auto; padding: 4rem clamp(1rem, 5vw, 3rem); display: grid; gap: 1.5rem; }
+main { display: grid; gap: 1.5rem; align-content: start; }
 
 h1 { font: 600 clamp(2.2rem, 6vw, 3.2rem)/1.1 var(--serif); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 1rem; }
 h1 .ot { font: .8em var(--ot); color: var(--acc); }
@@ -52,3 +54,19 @@ span.ot { font: 1.35em var(--ot); color: var(--acc); overflow-wrap: anywhere; }
 blockquote { border-left: 2px solid var(--acc); padding-left: 1rem; display: grid; gap: .5rem; }
 .isimler { list-style: none; padding-left: 0; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); }
 .kaynakca { font-size: .9rem; color: var(--mute); }
+
+/* yan sütun: günün bilgisi ve imza; dar ekranda içeriğin altına iner */
+.sayfa { display: grid; grid-template-columns: minmax(0, 44rem) 17rem; gap: 3.5rem; justify-content: center; padding: 4rem clamp(1rem, 5vw, 3rem); }
+aside { position: sticky; top: 2rem; align-self: start; display: grid; gap: 2rem; }
+.bilgi { border: 1px solid var(--rule); border-radius: 8px; padding: 1.25rem; display: grid; gap: .6rem; background: var(--kutu); }
+.bilgi:empty { display: none; }
+.bilgi .etiket { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--acc); display: flex; justify-content: space-between; gap: .5rem; }
+.bilgi h3 { font: 600 1.15rem/1.25 var(--serif); }
+.bilgi p { font-size: .92rem; }
+.bilgi .kaynak { font-size: .78rem; color: var(--mute); }
+.bilgi a { color: var(--acc); font-size: .85rem; }
+.imza { display: grid; gap: .4rem; justify-items: center; }
+.imza img { width: 100%; height: auto; filter: invert(1) sepia(.35) brightness(.92); opacity: .8; }
+.imza figcaption { font-size: .78rem; color: var(--mute); }
+.motif { font: 1.1rem var(--ot); color: var(--motif); letter-spacing: .6rem; white-space: nowrap; overflow: hidden; text-align: center; user-select: none; padding-top: 1rem; }
+@media (max-width: 62rem) { .sayfa { grid-template-columns: minmax(0, 44rem); } aside { position: static; } }

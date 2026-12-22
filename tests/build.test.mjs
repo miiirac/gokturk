@@ -57,3 +57,11 @@ test('içerik sayfaları üretilir; isim yazma sayfası çeviriciyi taşır', ()
     assert.ok(existsSync(join(d, s, 'index.html')), s);
   assert.ok(readFileSync(join(d, 'gokturkce-isim-yazma/index.html'), 'utf8').includes('src="/app.js"'));
 });
+
+test('her sayfada yan sütun ve imza var', () => {
+  const [, yazilan] = geciciBuild();
+  for (const f of yazilan.filter(f => f.endsWith('.html'))) {
+    const h = readFileSync(f, 'utf8');
+    for (const parca of ['<aside', 'src="/imza.svg"', 'class="motif"']) assert.ok(h.includes(parca), `${f}: ${parca}`);
+  }
+});

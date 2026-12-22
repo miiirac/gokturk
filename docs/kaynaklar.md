@@ -41,3 +41,7 @@ Sitede yayınlanmaz (`/docs/*` yönlendirmede). Sayfalardaki her olgu buradan.
 
 - Talat Tekin, *Orhon Yazıtları*, Türk Dil Kurumu.
 - Talat Tekin, *A Grammar of Orkhon Turkic*, 1968.
+
+## Görseller
+
+- `imza.svg`: Wikimedia Commons, "File:Signature of Mustafa Kemal Atatürk.svg" (https://commons.wikimedia.org/wiki/File:Signature_of_Mustafa_Kemal_Atat%C3%BCrk.svg). Kamu malı; vektörleyen Ichwan Palongengi. 2026-12-22'de indirildi, 13.508 bayt, betik içermiyor.
