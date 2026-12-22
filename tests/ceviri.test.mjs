@@ -1,7 +1,7 @@
 // Çeviri kuralları: node --test tests/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { toGokturk, toLatin } from '../ceviri.js';
+import { toGokturk, toLatin, AYRAC } from '../ceviri.js';
 
 test('kalın/ince ünsüz yanındaki ünlüye göre seçilir', () => {
   assert.equal(toGokturk('türk'), '𐱅𐰇𐰼𐰚');
@@ -43,4 +43,14 @@ test('saat korunur, yazılan iki nokta ayracı ikilemez', () => {
   assert.equal(toLatin(toGokturk('1923 1938')), '1923 1938', 'iki sayı saate dönüşmez');
   assert.equal(toGokturk('at: at'), toGokturk('at at'));
   assert.equal(toGokturk('at : at'), toGokturk('at at'));
+});
+
+test('ayraç saati bölmez: satır 12:30 ortasından kırılmaz', () => {
+  assert.deepEqual('at:12:30:at'.split(AYRAC), ['at', '12:30', 'at']);
+});
+
+test('uzun boşluk dizisi sayfayı dondurmaz', () => {
+  const t = performance.now();
+  toGokturk(' '.repeat(100_000));
+  assert.ok(performance.now() - t < 1000);
 });

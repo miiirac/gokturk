@@ -1,5 +1,5 @@
 // Çevirici sayfası: index ve isim yazma sayfası bunu yükler
-import { toGokturk, toLatin } from '/ceviri.js';
+import { toGokturk, toLatin, AYRAC } from '/ceviri.js';
 const $ = s => document.querySelector(s);
 const girdi = $('#girdi'), cikti = $('#cikti'), kopyala = $('#kopyala'), indir = $('#indir'), paylas = $('#paylas');
 const OT = /[\u{10C00}-\u{10C4F}]/u;
@@ -13,7 +13,7 @@ function cevir() {
   const geri = OT.test(girdi.value);
   const sonuc = geri ? toLatin(girdi.value) : toGokturk(girdi.value);
   // satır ayraçtan sonra kırılsın, kelime ortadan bölünmesin; <wbr> cikti.value'ya ve kopyaya karışmaz
-  cikti.replaceChildren(...sonuc.split(/(?<=:)/).flatMap((p, i) => i ? [document.createElement('wbr'), p] : [p]));
+  cikti.replaceChildren(...sonuc.split(AYRAC).flatMap((p, i) => i ? [':', document.createElement('wbr'), p] : [p]));
   cikti.dir = geri ? 'ltr' : 'rtl';
   cikti.classList.toggle('ot', !geri);
   cikti.classList.toggle('uzun', sonuc.length > 45);
@@ -48,7 +48,7 @@ indir.addEventListener('click', async () => {
   const rtl = cikti.dir === 'rtl', sep = rtl ? ':' : ' ';
   x.font = font;
   // satırları kelime kelime kaydır
-  const lines = cikti.value.split('\n').flatMap(p => p.split(sep).reduce((ls, w) => {
+  const lines = cikti.value.split('\n').flatMap(p => p.split(rtl ? AYRAC : ' ').reduce((ls, w) => {
     const t = ls.at(-1) ? ls.at(-1) + sep + w : w;
     if (!ls.at(-1) || x.measureText(t).width <= W - 2 * P) ls[ls.length - 1] = t; else ls.push(w);
     return ls;
