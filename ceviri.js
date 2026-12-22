@@ -34,7 +34,8 @@ function word(w) {
 // NFC: ayrışık yazılmış ü/ö (u + ¨) tek harfe birleşsin, yoksa kelime ortadan bölünür
 export const toGokturk = text => text.normalize('NFC').toLocaleLowerCase('tr')
   .replace(/\p{L}+/gu, word)
-  .replace(/(?<=\S)[ \t]+(?=\S)/g, ':');
+  .replace(/[ \t]*:[ \t]+|[ \t]+:/g, ':') // yazılan iki nokta zaten ayraç, yanındaki boşluk ikincisini eklemesin
+  .replace(/(?<=[^\s:])[ \t]+(?=\S)(?!(?<=\d[ \t]+)\d)/g, ':'); // iki sayının arası boşluk kalır: 12:30 saattir
 
 // harf → [Latin, biçim]; biçim 0 kalın, 1 ince, yoksa tanımsız
 const LAT = { '𐰶': ['ık', 0], '𐰸': ['uk', 0], '𐰜': ['ük', 1], '𐰪': ['ny'] };
@@ -54,7 +55,7 @@ function latinWord(w) {
   }).join('');
 }
 
-export const toLatin = text => text.replace(/[\u{10C00}-\u{10C4F}]+/gu, latinWord).replaceAll(':', ' ');
+export const toLatin = text => text.replace(/[\u{10C00}-\u{10C4F}]+/gu, latinWord).replace(/(?<!\d):|:(?!\d)/g, ' ');
 
 // build.mjs'teki alfabe tablosu için
 export { V, PAIR, ONE, SUB };

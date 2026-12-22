@@ -37,3 +37,10 @@ test('geri çeviri: ünsüzün biçimi ünlüyü belirler', () => {
   assert.equal(toLatin(toGokturk('Türk bilge kağan')), 'türk bilge kagan');
   assert.equal(toLatin(toGokturk('istanbul kitap')), 'istanbul kitap');
 });
+
+test('saat korunur, yazılan iki nokta ayracı ikilemez', () => {
+  assert.equal(toLatin(toGokturk('saat 12:30')), 'saat 12:30');
+  assert.equal(toLatin(toGokturk('1923 1938')), '1923 1938', 'iki sayı saate dönüşmez');
+  assert.equal(toGokturk('at: at'), toGokturk('at at'));
+  assert.equal(toGokturk('at : at'), toGokturk('at at'));
+});

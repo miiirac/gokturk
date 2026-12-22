@@ -19,7 +19,7 @@
 </head>
 <body>
   <div class="motif" aria-hidden="true">𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 ·</div>
-  <div class="sayfa">
+  <div class="sayfa genis">
     <main>
       <nav aria-label="Site">
         <a href="/">Çevirici</a>
@@ -33,28 +33,30 @@
 
       <div>
         <label for="girdi">Türkçe yaz ya da Göktürk metni yapıştır</label>
-        <textarea id="girdi" spellcheck="false">Ey Türk gençliği</textarea>
+        <textarea id="girdi" spellcheck="false" rows="1" placeholder="Adını ya da bir cümle yaz">Ey Türk gençliği</textarea>
       </div>
-      <output id="cikti" class="out" for="girdi" aria-live="polite"></output>
-      <div class="actions">
-        <button type="button" id="kopyala">Kopyala</button>
-        <button type="button" id="indir">PNG indir</button>
-        <button type="button" id="paylas">Bağlantıyı kopyala</button>
+      <div class="tas">
+        <output id="cikti" class="out" for="girdi" aria-live="polite"></output>
+        <div class="actions">
+          <button type="button" id="kopyala" class="ana">Kopyala</button>
+          <button type="button" id="indir">PNG indir</button>
+          <button type="button" id="paylas">Bağlantıyı kopyala</button>
+        </div>
       </div>
 
       <section>
         <h2>Örnek isimler</h2>
-        <ul class="isimler">
-          <li>Ayşe <span class="ot" dir="rtl">𐰀𐰖𐱁𐰀</span></li>
-          <li>Zeynep <span class="ot" dir="rtl">𐰔𐰀𐰘𐰤𐰀𐰯</span></li>
-          <li>Elif <span class="ot" dir="rtl">𐰀𐰠𐰃𐰯</span></li>
-          <li>Ece <span class="ot" dir="rtl">𐰀𐰲𐰀</span></li>
-          <li>Deniz <span class="ot" dir="rtl">𐰓𐰀𐰤𐰃𐰔</span></li>
-          <li>Emre <span class="ot" dir="rtl">𐰀𐰢𐰼𐰀</span></li>
-          <li>Mustafa <span class="ot" dir="rtl">𐰢𐰆𐰽𐱃𐰀𐰯𐰀</span></li>
-          <li>Burak <span class="ot" dir="rtl">𐰉𐰆𐰺𐰀𐰴</span></li>
-          <li>Mehmet <span class="ot" dir="rtl">𐰢𐰀𐰚𐰢𐰀𐱅</span></li>
-          <li>Can <span class="ot" dir="rtl">𐰲𐰀𐰣</span></li>
+        <ul class="harfler isimler">
+          <li><span class="ot" dir="rtl">𐰀𐰖𐱁𐰀</span> <strong>Ayşe</strong></li>
+          <li><span class="ot" dir="rtl">𐰔𐰀𐰘𐰤𐰀𐰯</span> <strong>Zeynep</strong></li>
+          <li><span class="ot" dir="rtl">𐰀𐰠𐰃𐰯</span> <strong>Elif</strong></li>
+          <li><span class="ot" dir="rtl">𐰀𐰲𐰀</span> <strong>Ece</strong></li>
+          <li><span class="ot" dir="rtl">𐰓𐰀𐰤𐰃𐰔</span> <strong>Deniz</strong></li>
+          <li><span class="ot" dir="rtl">𐰀𐰢𐰼𐰀</span> <strong>Emre</strong></li>
+          <li><span class="ot" dir="rtl">𐰢𐰆𐰽𐱃𐰀𐰯𐰀</span> <strong>Mustafa</strong></li>
+          <li><span class="ot" dir="rtl">𐰉𐰆𐰺𐰀𐰴</span> <strong>Burak</strong></li>
+          <li><span class="ot" dir="rtl">𐰢𐰀𐰚𐰢𐰀𐱅</span> <strong>Mehmet</strong></li>
+          <li><span class="ot" dir="rtl">𐰲𐰀𐰣</span> <strong>Can</strong></li>
         </ul>
       </section>
 

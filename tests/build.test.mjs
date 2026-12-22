@@ -30,10 +30,12 @@ test('build: her sayfada tek h1, başlık, açıklama, canonical; sitemap hepsin
   for (const f of html) {
     const h = readFileSync(f, 'utf8');
     assert.equal(h.match(/<h1[ >]/g)?.length, 1, f);
-    assert.match(h, /<link rel="canonical" href="https:\/\/gokturk\.miiirac\.dev\//, f);
+    assert.match(h, f.endsWith('404.html') ? /<meta name="robots" content="noindex">/ : /<link rel="canonical" href="https:\/\/gokturk\.miiirac\.dev\//, f);
     assert.match(h, /<meta name="description" content="[^"]+">/, f);
   }
-  assert.equal(readFileSync(join(d, 'sitemap.xml'), 'utf8').match(/<loc>/g).length, html.length);
+  const sitemap = readFileSync(join(d, 'sitemap.xml'), 'utf8');
+  assert.equal(sitemap.match(/<loc>/g).length, html.length - 1, '404 hariç hepsi');
+  assert.ok(!sitemap.includes('404'));
 });
 
 test("ana sayfa çeviriciyi ve app.js'i taşır", () => {
@@ -74,4 +76,23 @@ test('ilk bilgi HTML\'de, günün bilgisi betiği yüklenir', async () => {
     assert.ok(h.includes(esc(BILGILER[0].baslik)), f);
     assert.ok(h.includes('src="/gunun-bilgisi.js"'), f);
   }
+});
+
+test('404.html kökte üretilir', () => {
+  const [d] = geciciBuild();
+  assert.ok(existsSync(join(d, '404.html')));
+});
+
+test('Göktürk harfleri hep .ot içinde: çıplak kalırsa komşu noktalama sağdan sola kayar', () => {
+  const [, yazilan] = geciciBuild();
+  for (const f of yazilan.filter(f => f.endsWith('.html'))) {
+    const kalan = readFileSync(f, 'utf8').replace(/<(\w+) class="(?:ot|motif)"[^>]*>.*?<\/\1>/gs, '');
+    assert.doesNotMatch(kalan, /[\u{10C00}-\u{10C4F}]/u, f);
+  }
+});
+
+test('ortak harfler kalın ya da ince diye etiketlenmez', () => {
+  const unlu = alfabeTablosu().match(/<li>.*?<\/li>/gs).find(li => li.includes(V.a));
+  assert.ok(unlu);
+  assert.doesNotMatch(unlu, /kalın|ince/);
 });

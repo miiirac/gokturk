@@ -1,5 +1,5 @@
 // Sayfaları üretir: sayfalar/<slug>.html gövdelerini ortak şablona koyar, sitemap.xml yazar.
-// Çalıştır: node build.mjs — çıktı (index.html, <slug>/index.html, sitemap.xml) commit edilir; Cloudflare build yapmaz.
+// Çalıştır: node build.mjs — çıktı (index.html, <slug>/index.html, 404.html, sitemap.xml) commit edilir; Cloudflare build yapmaz.
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -15,13 +15,15 @@ const NAV = [['index', 'Çevirici'], ['gokturk-alfabesi', 'Alfabe'], ['gokturkce
 
 const CEVIRICI = `<div>
   <label for="girdi">Türkçe yaz ya da Göktürk metni yapıştır</label>
-  <textarea id="girdi" spellcheck="false">Ey Türk gençliği</textarea>
+  <textarea id="girdi" spellcheck="false" rows="1" placeholder="Adını ya da bir cümle yaz">Ey Türk gençliği</textarea>
 </div>
-<output id="cikti" class="out" for="girdi" aria-live="polite"></output>
-<div class="actions">
-  <button type="button" id="kopyala">Kopyala</button>
-  <button type="button" id="indir">PNG indir</button>
-  <button type="button" id="paylas">Bağlantıyı kopyala</button>
+<div class="tas">
+  <output id="cikti" class="out" for="girdi" aria-live="polite"></output>
+  <div class="actions">
+    <button type="button" id="kopyala" class="ana">Kopyala</button>
+    <button type="button" id="indir">PNG indir</button>
+    <button type="button" id="paylas">Bağlantıyı kopyala</button>
+  </div>
 </div>`;
 
 // süs: kaynaklı, özgün harfli yazıt metni bulunamadı (docs/kaynaklar.md)
@@ -29,22 +31,21 @@ const MOTIF = '𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · '.repeat(10).
 
 export const adres = slug => SITE + (slug === 'index' ? '/' : `/${slug}/`);
 
-// aynı harfe giden sesler tek satırda; kalın/ince çiftleri iki sütunda
+// aynı harfe giden sesler tek kartta; kalın/ince çiftleri yan yana
 export function alfabeTablosu() {
-  const grupla = o => [...Object.entries(o).reduce((m, [ses, h]) => m.set(h, [...(m.get(h) ?? []), ses]), new Map())];
-  const tek = ([h, s]) => `<tr><th scope="row">${s.join(', ')}</th><td class="ot" colspan="2">${h}</td></tr>`;
-  const satirlar = [
-    ...grupla(V).map(tek),
-    ...Object.entries(PAIR).map(([s, [k, i]]) => `<tr><th scope="row">${s}</th><td class="ot">${k}</td><td class="ot">${i}</td></tr>`),
-    ...grupla(ONE).map(tek),
-  ];
-  return `<table>
-  <thead><tr><th scope="col">Ses</th><th scope="col">Kalın <small>(a ı o u ile)</small></th><th scope="col">İnce <small>(e i ö ü ile)</small></th></tr></thead>
-  <tbody>
-    ${satirlar.join('\n    ')}
-  </tbody>
-</table>
-<p>Göktürkçede olmayan harfler en yakın sesle yazılır: ${Object.entries(SUB).map(([a, b]) => `${a} → ${b}`).join(', ')}.</p>`;
+  const grupla = o => [...o.reduce((m, [ses, h]) => m.set(h, [...(m.get(h) ?? []), ses]), new Map())];
+  const harf = h => `<span class="ot" dir="rtl">${h}</span>`;
+  const liste = (baslik, kartlar) => `<h3>${baslik}</h3>\n<ul class="harfler">\n  ${kartlar.join('\n  ')}\n</ul>`;
+  const tek = ([h, s]) => `<li>${harf(h)} <strong>${s.join(', ')}</strong></li>`;
+  const birler = Object.entries(ONE);
+  return `<div class="alfabe">
+${liste('Ünlüler', grupla(Object.entries(V)).map(tek))}
+${liste('Kalın ve ince ünsüzler', Object.entries(PAIR).map(([s, [k, i]]) => `<li><span class="cift"><span>${harf(k)} <small>kalın</small></span> <span>${harf(i)} <small>ince</small></span></span> <strong>${s}</strong></li>`))}
+<p>Kalın biçim a, ı, o, u ile; ince biçim e, i, ö, ü ile kullanılır.</p>
+${liste('Tek biçimli ünsüzler', grupla(birler.filter(([s]) => s.length === 1)).map(tek))}
+${liste('Birleşik harfler', grupla(birler.filter(([s]) => s.length === 2)).map(tek))}
+<p>Göktürkçede olmayan harfler en yakın sesle yazılır: ${Object.entries(SUB).map(([a, b]) => `${a} → ${b}`).join(', ')}.</p>
+</div>`;
 }
 
 export function parcala(metin, dosya) {
@@ -58,7 +59,7 @@ export function genislet(govde) {
   const html = govde
     .replace('<!-- cevirici -->', CEVIRICI)
     .replace('<!-- alfabe-tablosu -->', () => alfabeTablosu())
-    .replace(/\{\{gt:(.+?)\}\}/g, (_, t) => `<span class="ot" dir="rtl">${toGokturk(t)}</span>`);
+    .replace(/\{\{gt:(.+?)\}\}/g, (_, t) => `<span class="ot" dir="rtl">${toGokturk(t).replaceAll(':', ':<wbr>')}</span>`);
   return { html, cevirici };
 }
 
@@ -73,7 +74,7 @@ export function sayfa({ slug, baslik, aciklama, govde }) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(aciklama)}">
-  <link rel="canonical" href="${adres(slug)}">
+  ${slug === '404' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${adres(slug)}">`}
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:url" content="${adres(slug)}">
@@ -87,7 +88,7 @@ export function sayfa({ slug, baslik, aciklama, govde }) {
 </head>
 <body>
   <div class="motif" aria-hidden="true">${MOTIF}</div>
-  <div class="sayfa">
+  <div class="sayfa${cevirici ? ' genis' : ''}">
     <main>
       <nav aria-label="Site">
         ${nav}
@@ -121,7 +122,7 @@ export function build(cikis = KOK) {
   // önce hepsini ayrıştır: bozuk bir parça varsa hiçbir şey yazılmasın
   const sayfalar = dosyalar.map(f => ({ slug: f.slice(0, -5), ...parcala(readFileSync(join(KOK, 'sayfalar', f), 'utf8'), f) }));
   const yazilan = sayfalar.map(s => {
-    const yol = s.slug === 'index' ? join(cikis, 'index.html') : join(cikis, s.slug, 'index.html');
+    const yol = ['index', '404'].includes(s.slug) ? join(cikis, s.slug + '.html') : join(cikis, s.slug, 'index.html');
     mkdirSync(dirname(yol), { recursive: true });
     writeFileSync(yol, sayfa(s));
     return yol;
@@ -129,7 +130,7 @@ export function build(cikis = KOK) {
   const sitemap = join(cikis, 'sitemap.xml');
   writeFileSync(sitemap, `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sayfalar.map(s => `  <url><loc>${adres(s.slug)}</loc></url>`).join('\n')}
+${sayfalar.filter(s => s.slug !== '404').map(s => `  <url><loc>${adres(s.slug)}</loc></url>`).join('\n')}
 </urlset>
 `);
   return [...yazilan, sitemap];
