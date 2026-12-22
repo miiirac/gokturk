@@ -24,7 +24,7 @@ const CEVIRICI = `<div>
   <button type="button" id="paylas">Bağlantıyı kopyala</button>
 </div>`;
 
-// şimdilik süs; Task 4'te yazıt metniyle değişebilir
+// süs: kaynaklı, özgün harfli yazıt metni bulunamadı (docs/kaynaklar.md)
 const MOTIF = '𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · '.repeat(10).trim();
 
 export const adres = slug => SITE + (slug === 'index' ? '/' : `/${slug}/`);

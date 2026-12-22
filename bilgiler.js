@@ -6,7 +6,7 @@ const OI = w('Orkhon inscriptions', 'Orkhon_inscriptions'), OT = w('Old Turkic s
   GT = w('Göktürks', 'G%C3%B6kt%C3%BCrks'), F1 = w('First Turkic Khaganate', 'First_Turkic_Khaganate'),
   F2 = w('Second Turkic Khaganate', 'Second_Turkic_Khaganate'), TI = w('Tonyukuk inscriptions', 'Tonyukuk_inscriptions'),
   YI = w('Yenisei inscriptions', 'Yenisei_inscriptions'), BQ = w('Bilge Qaghan', 'Bilge_Qaghan'),
-  KT = w('Kül Tigin', 'K%C3%BCl_Tigin'), TO = w('Tonyukuk', 'Tonyukuk'), BU = w('Bumin Qaghan', 'Bumin_Qaghan'),
+  KT = w('Kül Tigin', 'K%C3%BCl_Tigin'), TO = w('Tonyukuk', 'Tonyukuk'),
   IS = w('Istämi', 'Ist%C3%A4mi'), OU = w('Ötüken', '%C3%96t%C3%BCken'), TE = w('Tengri', 'Tengri');
 
 const b = (baslik, metin, [kaynak, kaynakUrl], sayfa) => ({ baslik, metin, kaynak, kaynakUrl, sayfa });
@@ -54,7 +54,7 @@ export const gununBilgisi = t => BILGILER[Math.floor(Date.UTC(t.getFullYear(), t
 export function bilgiHtml(b, tarihEtiketi = '') {
   const kaynak = b.kaynakUrl ? `<a href="${esc(b.kaynakUrl)}" rel="noopener">${esc(b.kaynak)}</a>` : esc(b.kaynak);
   return `<div class="etiket"><span>Günün bilgisi</span><span>${esc(tarihEtiketi)}</span></div>
-<h3>${esc(b.baslik)}</h3>
+<h2>${esc(b.baslik)}</h2>
 <p>${esc(b.metin)}</p>
 <p class="kaynak">Kaynak: ${kaynak}</p>${b.sayfa ? `\n<a href="/${esc(b.sayfa)}/">Devamı →</a>` : ''}`;
 }

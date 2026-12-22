@@ -60,7 +60,7 @@ blockquote { border-left: 2px solid var(--acc); padding-left: 1rem; display: gri
 aside { position: sticky; top: 2rem; align-self: start; display: grid; gap: 2rem; }
 .bilgi { border: 1px solid var(--rule); border-radius: 8px; padding: 1.25rem; display: grid; gap: .6rem; background: var(--kutu); }
 .bilgi .etiket { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--acc); display: flex; justify-content: space-between; gap: .5rem; }
-.bilgi h3 { font: 600 1.15rem/1.25 var(--serif); }
+.bilgi h2 { font: 600 1.15rem/1.25 var(--serif); margin: 0; }
 .bilgi p { font-size: .92rem; }
 .bilgi .kaynak { font-size: .78rem; color: var(--mute); }
 .bilgi a { color: var(--acc); font-size: .85rem; }

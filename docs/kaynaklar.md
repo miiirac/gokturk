@@ -54,3 +54,7 @@ Orkhon inscriptions, Old Turkic script, Göktürks, First Turkic Khaganate, Seco
 Çelişki ya da belirsizlik olup metne yazılanlar: "demirci köle" sözünün anlamı, "Kök"ün anlamı, Tujue adının açıklaması ("rivayete göre"), Kül/Köl okunuşu, Yenisey yazıtlarının tarihi, Çin kaynaklarının yazı konusunda çelişmesi, Ötüken'in sınırları.
 
 Alınmayanlar: Bilge Kağan'ın zehirlenmesi (tek makaleye dayanıyor), doğu–batı bölünmesinin tarihi (sayfalarda 581, 603 farklı), yazıt sayısı (200 ile 253 çelişiyor), alfabedeki harf sayısı (sayfa vermiyor), Azerbaycan 5 manat (bölüm "tartışmalı" etiketli), Tonyukuk'un doğum yeri (sayfa ile yazıt çelişiyor).
+
+## Motif şeridi
+
+Kül Tigin yazıtının özgün harfli, satır numaralı ve kopyalama izni belli bir dijital metni aranıp bulunamadı (2026-12-22: gokturkanitlari.appspot.com sunucu hatası, bitig.kz sertifika süresi dolmuş). Şerit "Türk · Göktürk" tekrarıdır.
