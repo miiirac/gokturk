@@ -32,8 +32,9 @@ export const renk = ad => getComputedStyle(document.documentElement).getProperty
 export const otYazi = boy => `${boy}px "Noto Sans Old Turkic", Inter, sans-serif`;
 export const latinYazi = boy => `600 ${boy}px Fraunces, Georgia, serif`;
 const olcum = document.createElement('canvas').getContext('2d');
-// 1 px'lik yazının genişliği; büyük ölçülüp bölünür, küçük boyda yuvarlanmasın
-export const olcucu = yazi => { olcum.font = yazi(100); return metin => { olcum.font = yazi(100); return olcum.measureText(metin).width / 100; }; };
+// 1 px'lik yazının genişliği; büyük ölçülüp bölünür, küçük boyda yuvarlanmasın.
+// Fraunces küçük boyda daha geniş çizilir (opsz ekseni): Latin yazı, çizileceği en küçük boyda ölçülmeli.
+export const olcucu = (yazi, boy = 100) => metin => { olcum.font = yazi(boy); return olcum.measureText(metin).width / boy; };
 const png = canvas => new Promise((tamam, hata) => canvas.toBlob(b => b ? tamam(b) : hata(new Error('canvas boyut sınırı')), 'image/png'));
 
 // İndir / görseli kopyala / paylaş düğmeleri; ciz() bir canvas (ya da sözünü) verir. Tarayıcının yapamadığı düğme gizli kalır.
@@ -71,7 +72,7 @@ export function gorselDugmeleri({ indir, gorsel, paylas }, ciz) {
 export async function metinCiz(metin, rtl) {
   const yazi = rtl ? otYazi : latinYazi;
   await document.fonts.load(yazi(100), metin);
-  const c = document.createElement('canvas'), x = c.getContext('2d'), olc = olcucu(yazi);
+  const c = document.createElement('canvas'), x = c.getContext('2d'), olc = olcucu(yazi, rtl ? 100 : 40);
   const hizala = font => Object.assign(x, { font, direction: rtl ? 'rtl' : 'ltr', textAlign: 'start', textBaseline: 'middle' });
   // yazı alanı style.css'teki .yuz ile aynı oranlarda
   const W = 1600, H = 800, T = { x: 80, y: 112, en: 1440, boy: 576 };
@@ -102,7 +103,8 @@ export async function metinCiz(metin, rtl) {
   let boy = 56, LH = 84;
   const lines = kaydir(metin, (G - 2 * P) / boy, olc, rtl);
   // tek başına sığmayan kelime varsa bütün yazı ona göre küçülür
-  const oran = Math.min(1, (G - 2 * P) / boy / Math.max(...lines.map(olc)));
+  const sigan = (G - 2 * P) / boy;
+  const oran = lines.every(l => olc(l) <= sigan) ? 1 : sigan / Math.max(...lines.map(rtl ? olc : olcucu(yazi, 9)));
   boy *= oran; LH *= oran;
   c.width = G; c.height = 2 * P + lines.length * LH; // boyut değişince bağlam sıfırlanır, ayarlar aşağıda
   x.fillStyle = renk('--bg'); x.fillRect(0, 0, G, c.height);
