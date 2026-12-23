@@ -1,0 +1,29 @@
+<!-- baslik: Toplu Göktürkçe Çeviri: İsim Listesi | aciklama: Sınıf, takım ya da davetli listesini yapıştır; bütün isimleri bir kerede Göktürk harfleriyle gör, tabloya kopyala ya da CSV olarak indir. -->
+<h1>Toplu çeviri</h1>
+<p class="lead">Her satıra bir isim yaz ya da listeni yapıştır. Hepsi birden Göktürk harflerine çevrilir.</p>
+
+<div>
+  <label for="liste">İsim listesi (her satırda bir tane)</label>
+  <textarea id="liste" spellcheck="false" rows="6">Ayşe Yılmaz&#10;Mehmet Kaya&#10;Zeynep Demir</textarea>
+</div>
+<section>
+  <div class="actions sikisik">
+    <button type="button" id="kopyala" class="ana">Tabloyu kopyala</button>
+    <button type="button" id="indir">CSV indir</button>
+    <span id="durum" class="durum" role="status"></span>
+  </div>
+  <table id="sonuc">
+    <thead><tr><th scope="col">Türkçe</th><th scope="col">Göktürk</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <noscript><p>Bu araç JavaScript ile çalışır.</p></noscript>
+</section>
+
+<section>
+  <h2>İpuçları</h2>
+  <ul>
+    <li>Kopyalanan tablo Excel'e ya da Google E-Tablolar'a yapıştırılınca iki sütun olur.</li>
+    <li>Liste tarayıcında çevrilir, hiçbir yere gönderilmez.</li>
+    <li>Bilgisayarda Göktürk harfleri kutu görünüyorsa <a href="/harfler-kutu-gorunuyor/">bu sayfaya</a> bak.</li>
+  </ul>
+</section>

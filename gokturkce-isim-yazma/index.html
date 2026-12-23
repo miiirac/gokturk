@@ -32,15 +32,24 @@
       <p class="lead">Adını aşağıya yaz, Göktürk harfleriyle karşına çıksın. Sonucu kopyalayabilir, PNG olarak indirebilir ya da bağlantısını paylaşabilirsin.</p>
 
       <div>
-        <label for="girdi">Türkçe yaz ya da Göktürk metni yapıştır</label>
+        <div class="ust">
+          <label for="girdi">Türkçe yaz ya da Göktürk metni yapıştır</label>
+          <span class="ust-dugmeler">
+            <button type="button" id="sayi" class="yazi" hidden>Sayıları yazıya çevir</button>
+            <button type="button" id="rastgele" class="yazi">Rastgele örnek</button>
+          </span>
+        </div>
         <textarea id="girdi" spellcheck="false" rows="1" placeholder="Adını ya da bir cümle yaz">Ey Türk gençliği</textarea>
       </div>
       <div class="tas">
         <output id="cikti" class="out" for="girdi" aria-live="polite"></output>
         <div class="actions">
           <button type="button" id="kopyala" class="ana">Kopyala</button>
+          <button type="button" id="paylas" hidden>Paylaş</button>
           <button type="button" id="indir">PNG indir</button>
-          <button type="button" id="paylas">Bağlantıyı kopyala</button>
+          <button type="button" id="gorsel" hidden>Görseli kopyala</button>
+          <button type="button" id="baglanti">Bağlantıyı kopyala</button>
+          <button type="button" id="dinle" hidden>Dinle</button>
         </div>
       </div>
 
@@ -71,9 +80,15 @@
         <p>Dövme ya da kazıma gibi kalıcı bir iş için yazımı bir uzmana da göstermeni öneririz: bu çevirici günümüz Türkçesini bütün ünlüleriyle ve sadeleştirilmiş kurallarla yazar, yazıtlardaki yazımı birebir taklit etmez. Ayrıntılar <a href="/gokturk-alfabesi/">Göktürk Alfabesi</a> sayfasında.</p>
       </section>
 
+
+      <nav class="alt" aria-label="Araçlar ve yazılar">
+        <div><p>Araçlar</p><ul><li><a href="/toplu-ceviri/">Toplu çeviri</a></li><li><a href="/gizli-mesaj/">Gizli mesaj</a></li><li><a href="/isim-karti/">İsim kartı ve mühür</a></li><li><a href="/ayni-yazilanlar/">Aynı yazılanlar</a></li><li><a href="/calisma-kagidi/">Çalışma kâğıdı</a></li></ul></div>
+        <div><p>Öğren</p><ul><li><a href="/gokturk-yazisi-nasil-cozuldu/">Yazı nasıl çözüldü?</a></li><li><a href="/dogru-bilinen-yanlislar/">Doğru bilinen yanlışlar</a></li><li><a href="/yazit-haritasi/">Yazıt haritası</a></li><li><a href="/gokturk-bilgileri/">Bütün bilgiler</a></li><li><a href="/harfler-kutu-gorunuyor/">Harfler kutu mu görünüyor?</a></li></ul></div>
+      </nav>
+
       <footer>
         Bütün ünlüler yazılır; eski yazıtlardaki kısaltmalar uygulanmaz. Geri çeviri yaklaşık bir okumadır.
-        · <a href="https://miiirac.dev">miiirac.dev</a>
+        · <a href="/en/" lang="en" hreflang="en">English</a> · <a href="https://miiirac.dev">miiirac.dev</a>
       </footer>
     </main>
     <aside aria-label="Günün bilgisi ve imza">
@@ -82,7 +97,7 @@
         <h2>Orhun Yazıtları ne zaman çözüldü?</h2>
         <p>Yazıtlar 1889'da Nikolay Yadrintsev'in seferinde bulundu. Harfleri 1893'te Danimarkalı dil bilimci Vilhelm Thomsen çözdü.</p>
         <p class="kaynak">Kaynak: <a href="https://en.wikipedia.org/wiki/Orkhon_inscriptions" rel="noopener">Wikipedia, &quot;Orkhon inscriptions&quot;</a></p>
-        <a href="/orhun-yazitlari/">Devamı →</a>
+        <p class="daha"><a href="/orhun-yazitlari/">Devamı →</a> <a href="/gokturk-bilgileri/">Bütün bilgiler</a></p>
       </section>
       <figure class="imza">
         <img src="/imza.svg" alt="Mustafa Kemal Atatürk'ün imzası" width="572" height="205">

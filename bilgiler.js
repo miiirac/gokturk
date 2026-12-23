@@ -56,5 +56,6 @@ export function bilgiHtml(b, tarihEtiketi = '') {
   return `<div class="etiket"><span>Günün bilgisi</span><span>${esc(tarihEtiketi)}</span></div>
 <h2>${esc(b.baslik)}</h2>
 <p>${esc(b.metin)}</p>
-<p class="kaynak">Kaynak: ${kaynak}</p>${b.sayfa ? `\n<a href="/${esc(b.sayfa)}/">Devamı →</a>` : ''}`;
+<p class="kaynak">Kaynak: ${kaynak}</p>
+<p class="daha">${b.sayfa ? `<a href="/${esc(b.sayfa)}/">Devamı →</a> ` : ''}<a href="/gokturk-bilgileri/">Bütün bilgiler</a></p>`;
 }

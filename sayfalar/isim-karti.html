@@ -1,0 +1,31 @@
+<!-- baslik: Göktürkçe Çift İsim Kartı ve Baş Harf Mührü | aciklama: İki ismi Göktürk harfleriyle tek kartta birleştir ya da baş harflerinden yuvarlak bir mühür yap; PNG olarak indir, kopyala, paylaş. -->
+<h1>İsim kartı ve mühür</h1>
+<p class="lead">İki ismi tek kartta birleştir ya da baş harflerinden yuvarlak bir mühür yap.</p>
+
+<form id="kart-formu" class="grup" autocomplete="off">
+  <fieldset class="secim">
+    <legend>Tür</legend>
+    <label><input type="radio" name="tur" value="cift" checked> Çift isim</label>
+    <label><input type="radio" name="tur" value="muhur"> Baş harf mührü</label>
+  </fieldset>
+  <div class="iki">
+    <div><label for="ad1">İsim</label><input id="ad1" type="text" maxlength="40" value="Elif" spellcheck="false"></div>
+    <div id="ikinci"><label for="ad2">İkinci isim</label><input id="ad2" type="text" maxlength="40" value="Yusuf" spellcheck="false"></div>
+  </div>
+</form>
+<div class="kart-alani">
+  <canvas id="tuval" class="tuval" width="1200" height="1200" role="img"></canvas>
+  <div class="actions sikisik">
+    <!-- gorsel-dugmeleri -->
+  </div>
+  <noscript><p>Bu araç JavaScript ile çalışır.</p></noscript>
+</div>
+
+<section>
+  <h2>Bilmen gerekenler</h2>
+  <ul>
+    <li>Mühür, ilk üç kelimenin baş harflerini sağdan sola dizer.</li>
+    <li>Mühür bu sitenin süsüdür; tarihî bir damga ya da boy işareti değildir.</li>
+    <li>İki isim aynı Göktürk harfleriyle yazılabilir. Merak edersen: <a href="/ayni-yazilanlar/">Aynı yazılanlar</a>.</li>
+  </ul>
+</section>

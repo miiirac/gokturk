@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Göktürk (Old Turkic) translator: write your name in Orkhon runes</title>
+  <meta name="description" content="Type a name or a sentence and see it in the Göktürk (Old Turkic, Orkhon) script. Copy it, share it or download it as an image.">
+  <link rel="canonical" href="https://gokturk.miiirac.dev/en/">
+  <link rel="alternate" hreflang="tr" href="https://gokturk.miiirac.dev/">
+  <link rel="alternate" hreflang="en" href="https://gokturk.miiirac.dev/en/">
+  <link rel="alternate" hreflang="x-default" href="https://gokturk.miiirac.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://gokturk.miiirac.dev/en/">
+  <meta property="og:title" content="Göktürk (Old Turkic) translator: write your name in Orkhon runes">
+  <meta property="og:description" content="Type a name or a sentence and see it in the Göktürk (Old Turkic, Orkhon) script. Copy it, share it or download it as an image.">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500&family=Noto+Sans+Old+Turkic&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="motif" aria-hidden="true">𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 ·</div>
+  <div class="sayfa genis">
+    <main>
+      <nav aria-label="Site">
+        <a href="/en/" aria-current="page">Translator</a>
+        <a href="/en/alphabet/">Alphabet</a>
+        <a href="/" lang="tr" hreflang="tr">Türkçe</a>
+      </nav>
+
+      <h1>Göktürk</h1>
+      <p class="lead">Type and see your words in the Old Turkic script of the Orkhon inscriptions. Paste Old Turkic text to read it back in Latin letters.</p>
+
+      <div>
+        <div class="ust">
+          <label for="girdi">Type a name or a sentence, or paste Old Turkic text</label>
+          <span class="ust-dugmeler">
+            <button type="button" id="rastgele" class="yazi">Random example</button>
+          </span>
+        </div>
+        <textarea id="girdi" spellcheck="false" rows="1" placeholder="Type your name">Hello world</textarea>
+      </div>
+      <div class="tas">
+        <output id="cikti" class="out" for="girdi" aria-live="polite"></output>
+        <div class="actions">
+          <button type="button" id="kopyala" class="ana">Copy</button>
+          <button type="button" id="paylas" hidden>Share</button>
+          <button type="button" id="indir">Download PNG</button>
+          <button type="button" id="gorsel" hidden>Copy image</button>
+          <button type="button" id="baglanti">Copy link</button>
+          <button type="button" id="dinle" hidden>Listen</button>
+        </div>
+      </div>
+
+      <section>
+        <h2>How it works</h2>
+        <ul>
+          <li>It changes the letters, not the language: an English sentence stays English, written with Göktürk letters.</li>
+          <li>The script is read from right to left. Words are separated by two dots.</li>
+          <li>Most consonants have two forms, one for words with back vowels (a, o, u) and one for front vowels (e, i). The translator picks the form from the nearest vowel.</li>
+          <li>English spelling is simplified first: sh → ş, ch → ç, th → t, ph → p, and c becomes k or s.</li>
+          <li>Sounds the script has no letter for use the closest one: f → p, h → k, v and w → b.</li>
+        </ul>
+        <p>For Turkish names use the <a href="/" lang="tr" hreflang="tr">Turkish page</a>: there c is read the Turkish way. The letters are listed in the <a href="/en/alphabet/">alphabet</a>.</p>
+      </section>
+
+      <section>
+        <h2>Before you make it permanent</h2>
+        <p>For a tattoo or an engraving, show the spelling to a specialist first. This translator writes every vowel and uses simplified rules; it does not copy the spelling of the old inscriptions.</p>
+      </section>
+
+
+      <footer>
+        Every vowel is written; the abbreviations of the old inscriptions are not applied. Reading back to Latin letters is approximate.
+        · <a href="https://miiirac.dev">miiirac.dev</a>
+      </footer>
+    </main>
+    <aside aria-label="Signature">
+      <figure class="imza">
+        <img src="/imza.svg" alt="Signature of Mustafa Kemal Atatürk" width="572" height="205">
+        <figcaption>Mustafa Kemal Atatürk</figcaption>
+      </figure>
+    </aside>
+  </div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

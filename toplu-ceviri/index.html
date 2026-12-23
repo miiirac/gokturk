@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toplu Göktürkçe Çeviri: İsim Listesi · Göktürk çevirici</title>
+  <meta name="description" content="Sınıf, takım ya da davetli listesini yapıştır; bütün isimleri bir kerede Göktürk harfleriyle gör, tabloya kopyala ya da CSV olarak indir.">
+  <link rel="canonical" href="https://gokturk.miiirac.dev/toplu-ceviri/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:url" content="https://gokturk.miiirac.dev/toplu-ceviri/">
+  <meta property="og:title" content="Toplu Göktürkçe Çeviri: İsim Listesi">
+  <meta property="og:description" content="Sınıf, takım ya da davetli listesini yapıştır; bütün isimleri bir kerede Göktürk harfleriyle gör, tabloya kopyala ya da CSV olarak indir.">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500&family=Noto+Sans+Old+Turkic&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="motif" aria-hidden="true">𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 ·</div>
+  <div class="sayfa">
+    <main>
+      <nav aria-label="Site">
+        <a href="/">Çevirici</a>
+        <a href="/gokturk-alfabesi/">Alfabe</a>
+        <a href="/gokturkce-isim-yazma/">İsim yazma</a>
+        <a href="/orhun-yazitlari/">Orhun Yazıtları</a>
+      </nav>
+
+      <h1>Toplu çeviri</h1>
+      <p class="lead">Her satıra bir isim yaz ya da listeni yapıştır. Hepsi birden Göktürk harflerine çevrilir.</p>
+
+      <div>
+        <label for="liste">İsim listesi (her satırda bir tane)</label>
+        <textarea id="liste" spellcheck="false" rows="6">Ayşe Yılmaz&#10;Mehmet Kaya&#10;Zeynep Demir</textarea>
+      </div>
+      <section>
+        <div class="actions sikisik">
+          <button type="button" id="kopyala" class="ana">Tabloyu kopyala</button>
+          <button type="button" id="indir">CSV indir</button>
+          <span id="durum" class="durum" role="status"></span>
+        </div>
+        <table id="sonuc">
+          <thead><tr><th scope="col">Türkçe</th><th scope="col">Göktürk</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <noscript><p>Bu araç JavaScript ile çalışır.</p></noscript>
+      </section>
+
+      <section>
+        <h2>İpuçları</h2>
+        <ul>
+          <li>Kopyalanan tablo Excel'e ya da Google E-Tablolar'a yapıştırılınca iki sütun olur.</li>
+          <li>Liste tarayıcında çevrilir, hiçbir yere gönderilmez.</li>
+          <li>Bilgisayarda Göktürk harfleri kutu görünüyorsa <a href="/harfler-kutu-gorunuyor/">bu sayfaya</a> bak.</li>
+        </ul>
+      </section>
+
+
+      <nav class="alt" aria-label="Araçlar ve yazılar">
+        <div><p>Araçlar</p><ul><li><a href="/toplu-ceviri/" aria-current="page">Toplu çeviri</a></li><li><a href="/gizli-mesaj/">Gizli mesaj</a></li><li><a href="/isim-karti/">İsim kartı ve mühür</a></li><li><a href="/ayni-yazilanlar/">Aynı yazılanlar</a></li><li><a href="/calisma-kagidi/">Çalışma kâğıdı</a></li></ul></div>
+        <div><p>Öğren</p><ul><li><a href="/gokturk-yazisi-nasil-cozuldu/">Yazı nasıl çözüldü?</a></li><li><a href="/dogru-bilinen-yanlislar/">Doğru bilinen yanlışlar</a></li><li><a href="/yazit-haritasi/">Yazıt haritası</a></li><li><a href="/gokturk-bilgileri/">Bütün bilgiler</a></li><li><a href="/harfler-kutu-gorunuyor/">Harfler kutu mu görünüyor?</a></li></ul></div>
+      </nav>
+
+      <footer>
+        Bütün ünlüler yazılır; eski yazıtlardaki kısaltmalar uygulanmaz. Geri çeviri yaklaşık bir okumadır.
+        · <a href="/en/" lang="en" hreflang="en">English</a> · <a href="https://miiirac.dev">miiirac.dev</a>
+      </footer>
+    </main>
+    <aside aria-label="Günün bilgisi ve imza">
+      <section class="bilgi" id="gunun-bilgisi">
+        <div class="etiket"><span>Günün bilgisi</span><span></span></div>
+        <h2>Orhun Yazıtları ne zaman çözüldü?</h2>
+        <p>Yazıtlar 1889'da Nikolay Yadrintsev'in seferinde bulundu. Harfleri 1893'te Danimarkalı dil bilimci Vilhelm Thomsen çözdü.</p>
+        <p class="kaynak">Kaynak: <a href="https://en.wikipedia.org/wiki/Orkhon_inscriptions" rel="noopener">Wikipedia, &quot;Orkhon inscriptions&quot;</a></p>
+        <p class="daha"><a href="/orhun-yazitlari/">Devamı →</a> <a href="/gokturk-bilgileri/">Bütün bilgiler</a></p>
+      </section>
+      <figure class="imza">
+        <img src="/imza.svg" alt="Mustafa Kemal Atatürk'ün imzası" width="572" height="205">
+        <figcaption>Mustafa Kemal Atatürk</figcaption>
+      </figure>
+    </aside>
+  </div>
+  <script type="module" src="/gunun-bilgisi.js"></script>
+  <script type="module" src="/toplu.js"></script>
+</body>
+</html>

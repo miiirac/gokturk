@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Göktürkçe Çift İsim Kartı ve Baş Harf Mührü · Göktürk çevirici</title>
+  <meta name="description" content="İki ismi Göktürk harfleriyle tek kartta birleştir ya da baş harflerinden yuvarlak bir mühür yap; PNG olarak indir, kopyala, paylaş.">
+  <link rel="canonical" href="https://gokturk.miiirac.dev/isim-karti/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:url" content="https://gokturk.miiirac.dev/isim-karti/">
+  <meta property="og:title" content="Göktürkçe Çift İsim Kartı ve Baş Harf Mührü">
+  <meta property="og:description" content="İki ismi Göktürk harfleriyle tek kartta birleştir ya da baş harflerinden yuvarlak bir mühür yap; PNG olarak indir, kopyala, paylaş.">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500&family=Noto+Sans+Old+Turkic&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="motif" aria-hidden="true">𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 ·</div>
+  <div class="sayfa">
+    <main>
+      <nav aria-label="Site">
+        <a href="/">Çevirici</a>
+        <a href="/gokturk-alfabesi/">Alfabe</a>
+        <a href="/gokturkce-isim-yazma/">İsim yazma</a>
+        <a href="/orhun-yazitlari/">Orhun Yazıtları</a>
+      </nav>
+
+      <h1>İsim kartı ve mühür</h1>
+      <p class="lead">İki ismi tek kartta birleştir ya da baş harflerinden yuvarlak bir mühür yap.</p>
+
+      <form id="kart-formu" class="grup" autocomplete="off">
+        <fieldset class="secim">
+          <legend>Tür</legend>
+          <label><input type="radio" name="tur" value="cift" checked> Çift isim</label>
+          <label><input type="radio" name="tur" value="muhur"> Baş harf mührü</label>
+        </fieldset>
+        <div class="iki">
+          <div><label for="ad1">İsim</label><input id="ad1" type="text" maxlength="40" value="Elif" spellcheck="false"></div>
+          <div id="ikinci"><label for="ad2">İkinci isim</label><input id="ad2" type="text" maxlength="40" value="Yusuf" spellcheck="false"></div>
+        </div>
+      </form>
+      <div class="kart-alani">
+        <canvas id="tuval" class="tuval" width="1200" height="1200" role="img"></canvas>
+        <div class="actions sikisik">
+          <button type="button" id="paylas" hidden>Paylaş</button>
+          <button type="button" id="indir">PNG indir</button>
+          <button type="button" id="gorsel" hidden>Görseli kopyala</button>
+        </div>
+        <noscript><p>Bu araç JavaScript ile çalışır.</p></noscript>
+      </div>
+
+      <section>
+        <h2>Bilmen gerekenler</h2>
+        <ul>
+          <li>Mühür, ilk üç kelimenin baş harflerini sağdan sola dizer.</li>
+          <li>Mühür bu sitenin süsüdür; tarihî bir damga ya da boy işareti değildir.</li>
+          <li>İki isim aynı Göktürk harfleriyle yazılabilir. Merak edersen: <a href="/ayni-yazilanlar/">Aynı yazılanlar</a>.</li>
+        </ul>
+      </section>
+
+
+      <nav class="alt" aria-label="Araçlar ve yazılar">
+        <div><p>Araçlar</p><ul><li><a href="/toplu-ceviri/">Toplu çeviri</a></li><li><a href="/gizli-mesaj/">Gizli mesaj</a></li><li><a href="/isim-karti/" aria-current="page">İsim kartı ve mühür</a></li><li><a href="/ayni-yazilanlar/">Aynı yazılanlar</a></li><li><a href="/calisma-kagidi/">Çalışma kâğıdı</a></li></ul></div>
+        <div><p>Öğren</p><ul><li><a href="/gokturk-yazisi-nasil-cozuldu/">Yazı nasıl çözüldü?</a></li><li><a href="/dogru-bilinen-yanlislar/">Doğru bilinen yanlışlar</a></li><li><a href="/yazit-haritasi/">Yazıt haritası</a></li><li><a href="/gokturk-bilgileri/">Bütün bilgiler</a></li><li><a href="/harfler-kutu-gorunuyor/">Harfler kutu mu görünüyor?</a></li></ul></div>
+      </nav>
+
+      <footer>
+        Bütün ünlüler yazılır; eski yazıtlardaki kısaltmalar uygulanmaz. Geri çeviri yaklaşık bir okumadır.
+        · <a href="/en/" lang="en" hreflang="en">English</a> · <a href="https://miiirac.dev">miiirac.dev</a>
+      </footer>
+    </main>
+    <aside aria-label="Günün bilgisi ve imza">
+      <section class="bilgi" id="gunun-bilgisi">
+        <div class="etiket"><span>Günün bilgisi</span><span></span></div>
+        <h2>Orhun Yazıtları ne zaman çözüldü?</h2>
+        <p>Yazıtlar 1889'da Nikolay Yadrintsev'in seferinde bulundu. Harfleri 1893'te Danimarkalı dil bilimci Vilhelm Thomsen çözdü.</p>
+        <p class="kaynak">Kaynak: <a href="https://en.wikipedia.org/wiki/Orkhon_inscriptions" rel="noopener">Wikipedia, &quot;Orkhon inscriptions&quot;</a></p>
+        <p class="daha"><a href="/orhun-yazitlari/">Devamı →</a> <a href="/gokturk-bilgileri/">Bütün bilgiler</a></p>
+      </section>
+      <figure class="imza">
+        <img src="/imza.svg" alt="Mustafa Kemal Atatürk'ün imzası" width="572" height="205">
+        <figcaption>Mustafa Kemal Atatürk</figcaption>
+      </figure>
+    </aside>
+  </div>
+  <script type="module" src="/gunun-bilgisi.js"></script>
+  <script type="module" src="/kart.js"></script>
+</body>
+</html>

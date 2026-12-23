@@ -6,6 +6,9 @@
   <title>Göktürk çevirici</title>
   <meta name="description" content="Türkçe metni Göktürk (Orhun) alfabesine, Göktürk metni Latin harflerine çevirir.">
   <link rel="canonical" href="https://gokturk.miiirac.dev/">
+  <link rel="alternate" hreflang="tr" href="https://gokturk.miiirac.dev/">
+  <link rel="alternate" hreflang="en" href="https://gokturk.miiirac.dev/en/">
+  <link rel="alternate" hreflang="x-default" href="https://gokturk.miiirac.dev/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:url" content="https://gokturk.miiirac.dev/">
@@ -32,15 +35,24 @@
       <p class="lead">Türkçe yazdıkça Göktürk harflerine çevrilir. Göktürk metni yapıştırırsan Latin harflerine döner.</p>
 
       <div>
-        <label for="girdi">Türkçe yaz ya da Göktürk metni yapıştır</label>
+        <div class="ust">
+          <label for="girdi">Türkçe yaz ya da Göktürk metni yapıştır</label>
+          <span class="ust-dugmeler">
+            <button type="button" id="sayi" class="yazi" hidden>Sayıları yazıya çevir</button>
+            <button type="button" id="rastgele" class="yazi">Rastgele örnek</button>
+          </span>
+        </div>
         <textarea id="girdi" spellcheck="false" rows="1" placeholder="Adını ya da bir cümle yaz">Ey Türk gençliği</textarea>
       </div>
       <div class="tas">
         <output id="cikti" class="out" for="girdi" aria-live="polite"></output>
         <div class="actions">
           <button type="button" id="kopyala" class="ana">Kopyala</button>
+          <button type="button" id="paylas" hidden>Paylaş</button>
           <button type="button" id="indir">PNG indir</button>
-          <button type="button" id="paylas">Bağlantıyı kopyala</button>
+          <button type="button" id="gorsel" hidden>Görseli kopyala</button>
+          <button type="button" id="baglanti">Bağlantıyı kopyala</button>
+          <button type="button" id="dinle" hidden>Dinle</button>
         </div>
       </div>
 
@@ -49,47 +61,53 @@
         <div class="alfabe">
       <h3>Ünlüler</h3>
       <ul class="harfler">
-        <li><span class="ot" dir="rtl">𐰀</span> <strong>a, e</strong></li>
-        <li><span class="ot" dir="rtl">𐰃</span> <strong>ı, i</strong></li>
-        <li><span class="ot" dir="rtl">𐰆</span> <strong>o, u</strong></li>
-        <li><span class="ot" dir="rtl">𐰇</span> <strong>ö, ü</strong></li>
+        <li><span class="cift"><span class="tek"><button type="button" class="harf" aria-label="a, e harfini kopyala"><span class="ot" dir="rtl">𐰀</span></button><small>kopyala</small></span></span> <strong>a, e</strong> <button type="button" class="ayrinti yazi" aria-label="a, e: Ayrıntı">Ayrıntı</button></li>
+        <li><span class="cift"><span class="tek"><button type="button" class="harf" aria-label="ı, i harfini kopyala"><span class="ot" dir="rtl">𐰃</span></button><small>kopyala</small></span></span> <strong>ı, i</strong> <button type="button" class="ayrinti yazi" aria-label="ı, i: Ayrıntı">Ayrıntı</button></li>
+        <li><span class="cift"><span class="tek"><button type="button" class="harf" aria-label="o, u harfini kopyala"><span class="ot" dir="rtl">𐰆</span></button><small>kopyala</small></span></span> <strong>o, u</strong> <button type="button" class="ayrinti yazi" aria-label="o, u: Ayrıntı">Ayrıntı</button></li>
+        <li><span class="cift"><span class="tek"><button type="button" class="harf" aria-label="ö, ü harfini kopyala"><span class="ot" dir="rtl">𐰇</span></button><small>kopyala</small></span></span> <strong>ö, ü</strong> <button type="button" class="ayrinti yazi" aria-label="ö, ü: Ayrıntı">Ayrıntı</button></li>
       </ul>
       <h3>Kalın ve ince ünsüzler</h3>
       <ul class="harfler">
-        <li><span class="cift"><span><span class="ot" dir="rtl">𐰉</span> <small>kalın</small></span> <span><span class="ot" dir="rtl">𐰋</span> <small>ince</small></span></span> <strong>b</strong></li>
-        <li><span class="cift"><span><span class="ot" dir="rtl">𐰑</span> <small>kalın</small></span> <span><span class="ot" dir="rtl">𐰓</span> <small>ince</small></span></span> <strong>d</strong></li>
-        <li><span class="cift"><span><span class="ot" dir="rtl">𐰍</span> <small>kalın</small></span> <span><span class="ot" dir="rtl">𐰏</span> <small>ince</small></span></span> <strong>g</strong></li>
-        <li><span class="cift"><span><span class="ot" dir="rtl">𐰴</span> <small>kalın</small></span> <span><span class="ot" dir="rtl">𐰚</span> <small>ince</small></span></span> <strong>k</strong></li>
-        <li><span class="cift"><span><span class="ot" dir="rtl">𐰞</span> <small>kalın</small></span> <span><span class="ot" dir="rtl">𐰠</span> <small>ince</small></span></span> <strong>l</strong></li>
-        <li><span class="cift"><span><span class="ot" dir="rtl">𐰣</span> <small>kalın</small></span> <span><span class="ot" dir="rtl">𐰤</span> <small>ince</small></span></span> <strong>n</strong></li>
-        <li><span class="cift"><span><span class="ot" dir="rtl">𐰺</span> <small>kalın</small></span> <span><span class="ot" dir="rtl">𐰼</span> <small>ince</small></span></span> <strong>r</strong></li>
-        <li><span class="cift"><span><span class="ot" dir="rtl">𐰽</span> <small>kalın</small></span> <span><span class="ot" dir="rtl">𐰾</span> <small>ince</small></span></span> <strong>s</strong></li>
-        <li><span class="cift"><span><span class="ot" dir="rtl">𐱃</span> <small>kalın</small></span> <span><span class="ot" dir="rtl">𐱅</span> <small>ince</small></span></span> <strong>t</strong></li>
-        <li><span class="cift"><span><span class="ot" dir="rtl">𐰖</span> <small>kalın</small></span> <span><span class="ot" dir="rtl">𐰘</span> <small>ince</small></span></span> <strong>y</strong></li>
+        <li><span class="cift"><span class="tek"><button type="button" class="harf" data-tur="kalın" aria-label="kalın b harfini kopyala"><span class="ot" dir="rtl">𐰉</span></button><small>kalın</small></span><span class="tek"><button type="button" class="harf" data-tur="ince" aria-label="ince b harfini kopyala"><span class="ot" dir="rtl">𐰋</span></button><small>ince</small></span></span> <strong>b</strong> <button type="button" class="ayrinti yazi" aria-label="b: Ayrıntı">Ayrıntı</button></li>
+        <li><span class="cift"><span class="tek"><button type="button" class="harf" data-tur="kalın" aria-label="kalın d harfini kopyala"><span class="ot" dir="rtl">𐰑</span></button><small>kalın</small></span><span class="tek"><button type="button" class="harf" data-tur="ince" aria-label="ince d harfini kopyala"><span class="ot" dir="rtl">𐰓</span></button><small>ince</small></span></span> <strong>d</strong> <button type="button" class="ayrinti yazi" aria-label="d: Ayrıntı">Ayrıntı</button></li>
+        <li><span class="cift"><span class="tek"><button type="button" class="harf" data-tur="kalın" aria-label="kalın g harfini kopyala"><span class="ot" dir="rtl">𐰍</span></button><small>kalın</small></span><span class="tek"><button type="button" class="harf" data-tur="ince" aria-label="ince g harfini kopyala"><span class="ot" dir="rtl">𐰏</span></button><small>ince</small></span></span> <strong>g</strong> <button type="button" class="ayrinti yazi" aria-label="g: Ayrıntı">Ayrıntı</button></li>
+        <li><span class="cift"><span class="tek"><button type="button" class="harf" data-tur="kalın" aria-label="kalın k harfini kopyala"><span class="ot" dir="rtl">𐰴</span></button><small>kalın</small></span><span class="tek"><button type="button" class="harf" data-tur="ince" aria-label="ince k harfini kopyala"><span class="ot" dir="rtl">𐰚</span></button><small>ince</small></span></span> <strong>k</strong> <button type="button" class="ayrinti yazi" aria-label="k: Ayrıntı">Ayrıntı</button></li>
+        <li><span class="cift"><span class="tek"><button type="button" class="harf" data-tur="kalın" aria-label="kalın l harfini kopyala"><span class="ot" dir="rtl">𐰞</span></button><small>kalın</small></span><span class="tek"><button type="button" class="harf" data-tur="ince" aria-label="ince l harfini kopyala"><span class="ot" dir="rtl">𐰠</span></button><small>ince</small></span></span> <strong>l</strong> <button type="button" class="ayrinti yazi" aria-label="l: Ayrıntı">Ayrıntı</button></li>
+        <li><span class="cift"><span class="tek"><button type="button" class="harf" data-tur="kalın" aria-label="kalın n harfini kopyala"><span class="ot" dir="rtl">𐰣</span></button><small>kalın</small></span><span class="tek"><button type="button" class="harf" data-tur="ince" aria-label="ince n harfini kopyala"><span class="ot" dir="rtl">𐰤</span></button><small>ince</small></span></span> <strong>n</strong> <button type="button" class="ayrinti yazi" aria-label="n: Ayrıntı">Ayrıntı</button></li>
+        <li><span class="cift"><span class="tek"><button type="button" class="harf" data-tur="kalın" aria-label="kalın r harfini kopyala"><span class="ot" dir="rtl">𐰺</span></button><small>kalın</small></span><span class="tek"><button type="button" class="harf" data-tur="ince" aria-label="ince r harfini kopyala"><span class="ot" dir="rtl">𐰼</span></button><small>ince</small></span></span> <strong>r</strong> <button type="button" class="ayrinti yazi" aria-label="r: Ayrıntı">Ayrıntı</button></li>
+        <li><span class="cift"><span class="tek"><button type="button" class="harf" data-tur="kalın" aria-label="kalın s harfini kopyala"><span class="ot" dir="rtl">𐰽</span></button><small>kalın</small></span><span class="tek"><button type="button" class="harf" data-tur="ince" aria-label="ince s harfini kopyala"><span class="ot" dir="rtl">𐰾</span></button><small>ince</small></span></span> <strong>s</strong> <button type="button" class="ayrinti yazi" aria-label="s: Ayrıntı">Ayrıntı</button></li>
+        <li><span class="cift"><span class="tek"><button type="button" class="harf" data-tur="kalın" aria-label="kalın t harfini kopyala"><span class="ot" dir="rtl">𐱃</span></button><small>kalın</small></span><span class="tek"><button type="button" class="harf" data-tur="ince" aria-label="ince t harfini kopyala"><span class="ot" dir="rtl">𐱅</span></button><small>ince</small></span></span> <strong>t</strong> <button type="button" class="ayrinti yazi" aria-label="t: Ayrıntı">Ayrıntı</button></li>
+        <li><span class="cift"><span class="tek"><button type="button" class="harf" data-tur="kalın" aria-label="kalın y harfini kopyala"><span class="ot" dir="rtl">𐰖</span></button><small>kalın</small></span><span class="tek"><button type="button" class="harf" data-tur="ince" aria-label="ince y harfini kopyala"><span class="ot" dir="rtl">𐰘</span></button><small>ince</small></span></span> <strong>y</strong> <button type="button" class="ayrinti yazi" aria-label="y: Ayrıntı">Ayrıntı</button></li>
       </ul>
       <p>Kalın biçim a, ı, o, u ile; ince biçim e, i, ö, ü ile kullanılır.</p>
       <h3>Tek biçimli ünsüzler</h3>
       <ul class="harfler">
-        <li><span class="ot" dir="rtl">𐰲</span> <strong>ç</strong></li>
-        <li><span class="ot" dir="rtl">𐰢</span> <strong>m</strong></li>
-        <li><span class="ot" dir="rtl">𐰯</span> <strong>p</strong></li>
-        <li><span class="ot" dir="rtl">𐱁</span> <strong>ş</strong></li>
-        <li><span class="ot" dir="rtl">𐰔</span> <strong>z</strong></li>
+        <li><span class="cift"><span class="tek"><button type="button" class="harf" aria-label="ç harfini kopyala"><span class="ot" dir="rtl">𐰲</span></button><small>kopyala</small></span></span> <strong>ç</strong> <button type="button" class="ayrinti yazi" aria-label="ç: Ayrıntı">Ayrıntı</button></li>
+        <li><span class="cift"><span class="tek"><button type="button" class="harf" aria-label="m harfini kopyala"><span class="ot" dir="rtl">𐰢</span></button><small>kopyala</small></span></span> <strong>m</strong> <button type="button" class="ayrinti yazi" aria-label="m: Ayrıntı">Ayrıntı</button></li>
+        <li><span class="cift"><span class="tek"><button type="button" class="harf" aria-label="p harfini kopyala"><span class="ot" dir="rtl">𐰯</span></button><small>kopyala</small></span></span> <strong>p</strong> <button type="button" class="ayrinti yazi" aria-label="p: Ayrıntı">Ayrıntı</button></li>
+        <li><span class="cift"><span class="tek"><button type="button" class="harf" aria-label="ş harfini kopyala"><span class="ot" dir="rtl">𐱁</span></button><small>kopyala</small></span></span> <strong>ş</strong> <button type="button" class="ayrinti yazi" aria-label="ş: Ayrıntı">Ayrıntı</button></li>
+        <li><span class="cift"><span class="tek"><button type="button" class="harf" aria-label="z harfini kopyala"><span class="ot" dir="rtl">𐰔</span></button><small>kopyala</small></span></span> <strong>z</strong> <button type="button" class="ayrinti yazi" aria-label="z: Ayrıntı">Ayrıntı</button></li>
       </ul>
       <h3>Birleşik harfler</h3>
       <ul class="harfler">
-        <li><span class="ot" dir="rtl">𐰭</span> <strong>ng</strong></li>
-        <li><span class="ot" dir="rtl">𐰨</span> <strong>nç</strong></li>
-        <li><span class="ot" dir="rtl">𐰦</span> <strong>nt, nd</strong></li>
-        <li><span class="ot" dir="rtl">𐰡</span> <strong>lt, ld</strong></li>
+        <li><span class="cift"><span class="tek"><button type="button" class="harf" aria-label="ng harfini kopyala"><span class="ot" dir="rtl">𐰭</span></button><small>kopyala</small></span></span> <strong>ng</strong> <button type="button" class="ayrinti yazi" aria-label="ng: Ayrıntı">Ayrıntı</button></li>
+        <li><span class="cift"><span class="tek"><button type="button" class="harf" aria-label="nç harfini kopyala"><span class="ot" dir="rtl">𐰨</span></button><small>kopyala</small></span></span> <strong>nç</strong> <button type="button" class="ayrinti yazi" aria-label="nç: Ayrıntı">Ayrıntı</button></li>
+        <li><span class="cift"><span class="tek"><button type="button" class="harf" aria-label="nt, nd harfini kopyala"><span class="ot" dir="rtl">𐰦</span></button><small>kopyala</small></span></span> <strong>nt, nd</strong> <button type="button" class="ayrinti yazi" aria-label="nt, nd: Ayrıntı">Ayrıntı</button></li>
+        <li><span class="cift"><span class="tek"><button type="button" class="harf" aria-label="lt, ld harfini kopyala"><span class="ot" dir="rtl">𐰡</span></button><small>kopyala</small></span></span> <strong>lt, ld</strong> <button type="button" class="ayrinti yazi" aria-label="lt, ld: Ayrıntı">Ayrıntı</button></li>
       </ul>
       <p>Göktürkçede olmayan harfler en yakın sesle yazılır: c → ç, f → p, h → k, v → b, j → ş, ğ → g, q → k, w → b, x → ks, â → a, î → i, û → u.</p>
       </div>
       </section>
 
+
+      <nav class="alt" aria-label="Araçlar ve yazılar">
+        <div><p>Araçlar</p><ul><li><a href="/toplu-ceviri/">Toplu çeviri</a></li><li><a href="/gizli-mesaj/">Gizli mesaj</a></li><li><a href="/isim-karti/">İsim kartı ve mühür</a></li><li><a href="/ayni-yazilanlar/">Aynı yazılanlar</a></li><li><a href="/calisma-kagidi/">Çalışma kâğıdı</a></li></ul></div>
+        <div><p>Öğren</p><ul><li><a href="/gokturk-yazisi-nasil-cozuldu/">Yazı nasıl çözüldü?</a></li><li><a href="/dogru-bilinen-yanlislar/">Doğru bilinen yanlışlar</a></li><li><a href="/yazit-haritasi/">Yazıt haritası</a></li><li><a href="/gokturk-bilgileri/">Bütün bilgiler</a></li><li><a href="/harfler-kutu-gorunuyor/">Harfler kutu mu görünüyor?</a></li></ul></div>
+      </nav>
+
       <footer>
         Bütün ünlüler yazılır; eski yazıtlardaki kısaltmalar uygulanmaz. Geri çeviri yaklaşık bir okumadır.
-        · <a href="https://miiirac.dev">miiirac.dev</a>
+        · <a href="/en/" lang="en" hreflang="en">English</a> · <a href="https://miiirac.dev">miiirac.dev</a>
       </footer>
     </main>
     <aside aria-label="Günün bilgisi ve imza">
@@ -98,7 +116,7 @@
         <h2>Orhun Yazıtları ne zaman çözüldü?</h2>
         <p>Yazıtlar 1889'da Nikolay Yadrintsev'in seferinde bulundu. Harfleri 1893'te Danimarkalı dil bilimci Vilhelm Thomsen çözdü.</p>
         <p class="kaynak">Kaynak: <a href="https://en.wikipedia.org/wiki/Orkhon_inscriptions" rel="noopener">Wikipedia, &quot;Orkhon inscriptions&quot;</a></p>
-        <a href="/orhun-yazitlari/">Devamı →</a>
+        <p class="daha"><a href="/orhun-yazitlari/">Devamı →</a> <a href="/gokturk-bilgileri/">Bütün bilgiler</a></p>
       </section>
       <figure class="imza">
         <img src="/imza.svg" alt="Mustafa Kemal Atatürk'ün imzası" width="572" height="205">
@@ -108,5 +126,6 @@
   </div>
   <script type="module" src="/gunun-bilgisi.js"></script>
   <script type="module" src="/app.js"></script>
+  <script type="module" src="/harfler.js"></script>
 </body>
 </html>
