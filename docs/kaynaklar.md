@@ -75,4 +75,23 @@ Alınmayanlar: Bilge Kağan'ın zehirlenmesi (tek makaleye dayanıyor), doğu–
 
 ## Motif şeridi
 
-Kül Tigin yazıtının özgün harfli, satır numaralı ve kopyalama izni belli bir dijital metni aranıp bulunamadı (2026-12-22: gokturkanitlari.appspot.com sunucu hatası, bitig.kz sertifika süresi dolmuş). Şerit "Türk · Göktürk" tekrarıdır.
+Alt bilgideki şerit alfabenin harfleridir (`build.mjs`, `ceviri.js`'deki tablodan). Özgün yazıt metni değildir: Kül Tigin yazıtının özgün harfli, satır numaralı ve kopyalama izni belli bir dijital metni bulunamadı (2026-12-22: gokturkanitlari.appspot.com sunucu hatası, bitig.kz sertifika süresi dolmuş).
+
+## Taş ve çizimler (2026-12-23'te okundu)
+
+| Olgu | Değer | Kaynak |
+|---|---|---|
+| Kül Tigin ölçüsü | 332 cm (kaidesiz), en 132–122, kalınlık 46–44 cm; başka ölçümler 327 (nxkg.org.cn, aşağıda), 331 (Alyap 2014) | [T96w] |
+| Satır sayısı | doğu 40, güney 13, kuzey 13, üç köşede birer, batıda Çince metnin yanında 2: toplam 71. Batıdaki 2 satırın Çince metnin hangi yanında durduğu doğrulanmadı; çizimde sağda | [T96w] |
+| Bilge Kağan boyu | yaklaşık 3,7 m (orta güven, tek kaynak) | https://www.nxkg.org.cn/silukaogu/485.html |
+| Tonyukuk boyu | 243/217 cm (alandaki tabela, Commons fotoğrafı); 225/170 ve 176/160 diyenler de var | https://commons.wikimedia.org/wiki/File:TonyukukInscriptions_(2).jpg , https://www.arkeolojikhaber.com/haber-tonyukuk-yazitlari-bain-tsokto-yazitlari-16059/ |
+| Satır yönü | satırlar dikey; Orhun'daki iki taşta sağdan sola, Tonyukuk'ta soldan sağa sıralanır | [Ross] https://archive.org/stream/Ross1930BSOASOrkhon/Ross_1930_BSOAS_Orkhon_djvu.txt |
+| Harflerin yönü | yan yatar (saat yönünün tersine 90°) | Commons fotoğrafları, ör. https://commons.wikimedia.org/wiki/File:Kultegin_monument_Mongolia.JPG |
+| Tepedeki kabartma | ejder mi, çocuk emziren kurt mu: tartışmalı | Alyap 2014, https://dergipark.org.tr/tr/download/article-file/136889 |
+| Beş köşeli alan ve damga | doğu yüzünde; damga genellikle dağ keçisi diye yorumlanır | Alyap 2014 ve fotoğraf |
+
+- [T96w] = [T96]'nın metni: https://fr.wikisource.org/wiki/Inscriptions_de_l'Orkhon_d%C3%A9chiffr%C3%A9es/II._Transcription_et_traduction_des_textes_(monuments_I_et_II)
+- Kazıma satır çizgileri (cetvel) yalnız Tonyukuk için doğrulandı; sitedeki taşta süstür.
+- Damga çizimi bizim, fotoğrafa bakılarak yapıldı. Taş "esinlenme"dir, kopya değildir; sayfada da böyle yazar.
+- `tas-dik.webp` ve `tas-yatik.webp`: `node docs/gorsel/anit.mjs dik|yatik > x.html` çıktısı Chrome'da saydam zeminle görüntülenip WebP'ye çevrildi. Dışarıdan görsel kullanılmadı.
+- Bilerek yok: kurt ve hilal işaretleri (bugünkü siyasi kullanım).

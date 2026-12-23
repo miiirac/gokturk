@@ -56,3 +56,40 @@ export function harita() {
 
 export const yazitListesi = () => NOKTALAR.map(p => `<li value="${p.n}"><strong>${p.ad}</strong>, ${p.yer}. ${p.not}${p.bolge ? '' : ` <a href="https://www.openstreetmap.org/?mlat=${p.enlem}&amp;mlon=${p.boylam}#map=7/${p.enlem}/${p.boylam}" rel="noopener">Haritada aç</a>`}</li>`).join('\n');
 export const zamanCizelgesi = () => ZAMAN.map(([yil, olay]) => `<li><strong>${yil}</strong> <span>${olay}</span></li>`).join('\n');
+
+// Orhun sayfasındaki çizimler. Ölçüler Thomsen 1896 (Kül Tigin) ve docs/kaynaklar.md; 1 birim = 1 cm.
+const TAS = 'M4 1000 L8 700 L5 688 L15 250 L16 192 C16 88 98 7 200 7 C262 7 312 33 345 77 L351 92 L371 128 C380 148 384 170 384 192 L386 318 L380 333 L388 420 L391 640 L396 1000 Z';
+export const anitlar = () => {
+  const buyuk = (x, boy) => `<g transform="translate(${x} ${400 - boy}) scale(${boy / 1000})"><path class="govde" d="${TAS}"/><path class="cizgi" d="M134 340V198L200 146L266 198V340M60 380V960M107 380V960M154 380V960M200 380V960M246 380V960M293 380V960M340 380V960"/></g>`;
+  const ad = (x, metin, boy) => `<text x="${x}" y="446">${metin}</text><text class="olcu" x="${x}" y="484">${boy}</text>`;
+  return `<svg class="anitlar" viewBox="0 0 900 500" role="img" aria-label="Üç yazıtın boyları bir insanla yan yana: Kül Tigin yaklaşık 3,3 metre, Bilge Kağan yaklaşık 3,7 metre, Tonyukuk'un iki taşı yaklaşık 2,4 ve 2,2 metre, insan 1,7 metre.">
+${buyuk(50, 332)}${buyuk(264, 370)}
+<path class="govde" d="M510 400L513 176L530 160L556 157L574 168L578 400ZM606 400L608 196L622 186L650 183L664 200L667 400Z"/><path class="cizgi ince" d="M527 180V392M544 176V392M561 180V392M622 204V392M637 202V392M652 206V392"/>
+<path class="insan" d="M800 230a12 12 0 1 0 .1 0M800 254V330M800 330L787 400M800 330L813 400M800 270L780 318M800 270L820 318"/>
+<path class="zemin" d="M0 400H900"/>
+${ad(116, 'Kül Tigin', '3,3 m')}${ad(338, 'Bilge Kağan', '3,7 m')}${ad(588, 'Tonyukuk', '2,4 ve 2,2 m')}${ad(800, 'insan', '1,7 m')}
+</svg>`;
+};
+
+// Kül Tigin'in dört yüzü yan yana açılmış; her dikey çizgi bir satır (toplam 71)
+export const yuzler = () => {
+  const BOY = 231, parcalar = [];
+  let x = 0;
+  const yuz = (en, satir, ad) => {
+    const adim = en / satir;
+    parcalar.push(`<rect class="govde" x="${x}" width="${en}" height="${BOY}"/>`
+      + Array.from({ length: satir }, (_, i) => `<path class="satir" stroke-dashoffset="${(i * 37) % 61}" d="M${(x + adim * (i + .5)).toFixed(1)} 5V${BOY - 5}"/>`).join('')
+      + (ad ? `<text x="${x + en / 2}" y="${BOY + 19}">${ad}</text><text class="olcu" x="${x + en / 2}" y="${BOY + 35}">${satir} satır</text>` : ''));
+    x += en + 5;
+  };
+  // taşın çevresinde dönerken görülen sıra: doğuya bakanın sağında kuzey kalır
+  yuz(132, 40, 'Doğu'); yuz(4, 1); yuz(46, 13, 'Kuzey');
+  parcalar.push(`<rect class="govde" x="${x}" width="132" height="${BOY}"/><rect class="cerceve" x="${x + 12}" y="8" width="108" height="${BOY - 16}"/><text class="cince" x="${x + 66}" y="${BOY / 2 + 5}">Çince metin</text>`
+    + [3.5, 8].map(d => `<path class="satir" d="M${x + 132 - d} 5V${BOY - 5}"/>`).join('')
+    + `<text x="${x + 66}" y="${BOY + 19}">Batı</text><text class="olcu" x="${x + 66}" y="${BOY + 35}">2 satır</text>`);
+  x += 137;
+  yuz(4, 1); yuz(46, 13, 'Güney'); yuz(4, 1);
+  return `<svg class="yuzler" viewBox="-2 -2 ${x - 1} ${BOY + 42}" role="img" aria-label="Kül Tigin Yazıtı'nın yüzleri ve Göktürk harfli satır sayıları: doğu 40, güney 13, kuzey 13, batıda Çince metnin yanında 2, üç köşede birer satır.">
+${parcalar.join('\n')}
+</svg>`;
+};

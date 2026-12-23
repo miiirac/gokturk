@@ -1,7 +1,7 @@
 // Araç sayfalarının hesapları ve hazır kelime listeleri
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { yaziVar, topluCevir, satirlar, tsv, csv, kodla, coz, denetle, basHarfler, MESAJ_SINIRI } from '../araclar.js';
+import { yaziVar, topluCevir, satirlar, tsv, csv, kodla, coz, denetle, basHarfler, kaydir, tasaDiz, MESAJ_SINIRI } from '../araclar.js';
 import { ORNEKLER, KELIMELER, ayniYazilanlar, harfOrnekleri } from '../kelimeler.js';
 import { toGokturk, V, PAIR, ONE } from '../ceviri.js';
 
@@ -62,4 +62,39 @@ test('örnekler ve kelimeler yinelenmez, hepsi çevrilir', () => {
   for (const l of [KELIMELER, ...Object.values(ORNEKLER)]) assert.equal(new Set(l).size, l.length);
   for (const t of [...ORNEKLER.tr, ...KELIMELER]) assert.doesNotMatch(toGokturk(t), /\p{Script=Latin}/u, t);
   for (const t of ORNEKLER.en) assert.doesNotMatch(toGokturk(t, 'en'), /\p{Script=Latin}/u, t);
+});
+
+// her karakter yazının yarısı kadar geniş sayılır
+const olc = s => [...s].length * .5;
+test('tasaDiz: kısa ad tek satırda iri, uzun cümle bölünerek küçülür, hiçbir satır taşmaz', () => {
+  const kisa = tasaDiz('abc', 600, 300, olc), uzun = tasaDiz('abc:defgh:ijk:lmnop:qrs:tuvyz', 600, 300, olc);
+  assert.equal(kisa.n, 1);
+  assert.ok(uzun.yazi < kisa.yazi);
+  for (const d of [kisa, uzun]) {
+    assert.equal(d.tasti, false);
+    assert.ok(d.satirlar.length <= d.n);
+    for (const s of d.satirlar) assert.ok(olc(s) * d.yazi <= 600, s);
+  }
+  assert.equal(uzun.satirlar.join(''), 'abc:defgh:ijk:lmnop:qrs:tuvyz', 'metin eksilmez');
+});
+
+test('tasaDiz: sığmayan metin işaretlenir, taş boş kalmaz', () => {
+  for (const m of ['abcde:'.repeat(200), 'a'.repeat(500)]) {
+    const d = tasaDiz(m, 300, 100, olc);
+    assert.equal(d.tasti, true);
+    assert.ok(d.satirlar.length >= 1 && d.satirlar.length <= d.n);
+  }
+  assert.equal(tasaDiz('', 300, 100, olc).tasti, false);
+});
+
+test('tasaDiz: satıra sığmayan tek kelime harflerinden bölünür', () => {
+  const d = tasaDiz('a'.repeat(60), 300, 200, olc);
+  assert.equal(d.tasti, false);
+  assert.equal(d.satirlar.join(''), 'a'.repeat(60));
+  for (const s of d.satirlar) assert.ok(olc(s) * d.yazi <= 300, s);
+});
+
+test('kaydir: 12:30 bölünmez, yazılan satır sonu korunur', () => {
+  assert.deepEqual(kaydir('ab:12:30:cd\nef', 3, olc, true), ['ab:', '12:30:', 'cd', 'ef']);
+  assert.deepEqual(kaydir('ab cd', 1, olc, false), ['ab ', 'cd']);
 });

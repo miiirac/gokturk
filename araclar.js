@@ -1,5 +1,5 @@
 // Araç sayfalarının hesapları: liste/CSV, gizli mesaj, baş harfler. DOM'a dokunmaz; testler bunu kullanır.
-import { toGokturk } from './ceviri.js';
+import { toGokturk, AYRAC } from './ceviri.js';
 
 export const SATIR_SINIRI = 500, MESAJ_SINIRI = 300;
 
@@ -37,3 +37,36 @@ export function denetle(mesaj, tahmin) {
 export const topluCevir = liste => { const g = toGokturk(liste.join('\n')).split('\n'); return liste.map((s, i) => [s, g[i]]); };
 
 export const basHarfler = ad => yazimlar(ad).slice(0, 3).map(k => [...k][0]);
+
+// Taşa dizme. olc(metin): 1 px boyundaki yazının genişliği. Satır yalnız kelime arasından kırılır; Göktürk ayracı satırın sonunda kalır.
+export function kaydir(metin, sigan, olc, rtl) {
+  return metin.split('\n').flatMap(p => {
+    const kelimeler = p.split(rtl ? AYRAC : ' ');
+    return kelimeler.map((k, i) => i < kelimeler.length - 1 ? k + (rtl ? ':' : ' ') : k).reduce((ls, k) => {
+      if (!ls.at(-1) || olc((ls.at(-1) + k).trimEnd()) <= sigan) ls[ls.length - 1] += k; else ls.push(k);
+      return ls;
+    }, ['']);
+  });
+}
+
+// satıra sığmayan kelime harf harf bölünür
+const kir = (satir, sigan, olc) => [...satir].reduce((ls, h) => {
+  if (!ls.at(-1) || olc(ls.at(-1) + h) <= sigan) ls[ls.length - 1] += h; else ls.push(h);
+  return ls;
+}, ['']);
+
+// Taş n eşit satıra bölünür, yazı satırın 'oran' kadarı olur; metnin sığdığı en büyük yazı seçilir.
+// Kelime yalnız tek başına hiçbir boyda satıra sığmıyorsa bölünür.
+const ORANLAR = [.66, .58, .5, .43, .37];
+export function tasaDiz(metin, en, boy, olc, { rtl = true, enKucuk = 15 } = {}) {
+  const enCok = Math.max(1, Math.floor(boy * ORANLAR[0] / enKucuk)), uzunluk = olc(metin);
+  const adaylar = Array.from({ length: enCok }, (_, i) => ORANLAR.map(oran => ({ n: i + 1, oran, yazi: boy / (i + 1) * oran }))).flat()
+    .filter(a => a.yazi >= enKucuk && uzunluk * a.yazi <= en * a.n).sort((a, b) => b.yazi - a.yazi);
+  for (const bol of [false, true]) for (const a of adaylar) {
+    const satirlar = kaydir(metin, en / a.yazi, olc, rtl).flatMap(s => bol ? kir(s, en / a.yazi, olc) : s);
+    if (satirlar.length <= a.n && satirlar.every(s => olc(s) * a.yazi <= en)) return { ...a, satirlar, tasti: false };
+  }
+  // sığmıyor: en küçük yazıyla baştan başlayan bölümü
+  const yazi = boy / enCok * ORANLAR[0];
+  return { n: enCok, oran: ORANLAR[0], yazi, satirlar: kaydir(metin, en / yazi, olc, rtl).flatMap(s => kir(s, en / yazi, olc)).slice(0, enCok), tasti: true };
+}

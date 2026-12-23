@@ -17,35 +17,37 @@
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500&family=Noto+Sans+Old+Turkic&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Old+Turkic&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <div class="motif" aria-hidden="true">𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 ·</div>
-  <div class="sayfa">
+  <svg width="0" height="0" class="gorunmez" aria-hidden="true"><filter id="oyma" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB"><feOffset in="SourceAlpha" dx="2" dy="2.5"/><feGaussianBlur stdDeviation="1.2" result="b"/><feComposite in="SourceAlpha" in2="b" operator="out" result="i"/><feFlood flood-color="#0b0a08" flood-opacity=".95"/><feComposite in2="i" operator="in" result="golge"/><feOffset in="SourceAlpha" dx="1" dy="1.4" result="d"/><feFlood flood-color="#b8ad94" flood-opacity=".6"/><feComposite in2="d" operator="in" result="dudak"/><feMerge><feMergeNode in="dudak"/><feMergeNode in="SourceGraphic"/><feMergeNode in="golge"/></feMerge></filter></svg>
+  <header class="bas">
+    <a class="ad" href="/en/"><svg viewBox="10 -8 215 290" aria-hidden="true"><path d="M140 22C118 4 84 12 72 48C62 80 68 124 40 138C62 136 72 156 75 178L178 167L209 264M75 178L55 268L26 265M172 38L170 168"/></svg><span>Göktürk</span></a>
+    <nav aria-label="Site">
+      <a href="/en/">Translator</a>
+      <a href="/en/alphabet/" aria-current="page">Alphabet</a>
+      <a href="/gokturk-alfabesi/" lang="tr" hreflang="tr">Türkçe</a>
+    </nav>
+  </header>
+  <div class="sayfa genis">
     <main>
-      <nav aria-label="Site">
-        <a href="/en/">Translator</a>
-        <a href="/en/alphabet/" aria-current="page">Alphabet</a>
-        <a href="/gokturk-alfabesi/" lang="tr" hreflang="tr">Türkçe</a>
-      </nav>
-
       <h1>Göktürk alphabet</h1>
       <p class="lead">The Göktürk or Orkhon alphabet was carved on stone in 8th-century Mongolia. It is read from right to left. Tap a letter to copy it.</p>
 
-      <section>
+      <section class="eksen">
         <h2>Letters</h2>
         <p>The sounds are given in Turkish spelling: ç is <em>ch</em>, ş is <em>sh</em>, ı is close to the second vowel of <em>cousin</em>, ö and ü are as in German.</p>
         <div class="alfabe">
       <h3>Vowels</h3>
-      <ul class="harfler">
+      <ul class="harfler dort">
         <li><span class="cift"><span class="tek"><button type="button" class="harf" aria-label="Copy the letter a, e"><span class="ot" dir="rtl">𐰀</span></button><small>copy</small></span></span> <strong>a, e</strong> <button type="button" class="ayrinti yazi" aria-label="a, e: Details">Details</button></li>
         <li><span class="cift"><span class="tek"><button type="button" class="harf" aria-label="Copy the letter ı, i"><span class="ot" dir="rtl">𐰃</span></button><small>copy</small></span></span> <strong>ı, i</strong> <button type="button" class="ayrinti yazi" aria-label="ı, i: Details">Details</button></li>
         <li><span class="cift"><span class="tek"><button type="button" class="harf" aria-label="Copy the letter o, u"><span class="ot" dir="rtl">𐰆</span></button><small>copy</small></span></span> <strong>o, u</strong> <button type="button" class="ayrinti yazi" aria-label="o, u: Details">Details</button></li>
         <li><span class="cift"><span class="tek"><button type="button" class="harf" aria-label="Copy the letter ö, ü"><span class="ot" dir="rtl">𐰇</span></button><small>copy</small></span></span> <strong>ö, ü</strong> <button type="button" class="ayrinti yazi" aria-label="ö, ü: Details">Details</button></li>
       </ul>
       <h3>Back and front consonants</h3>
-      <ul class="harfler">
+      <ul class="harfler ciftler">
         <li><span class="cift"><span class="tek"><button type="button" class="harf" data-tur="back" aria-label="Copy the letter back b"><span class="ot" dir="rtl">𐰉</span></button><small>back</small></span><span class="tek"><button type="button" class="harf" data-tur="front" aria-label="Copy the letter front b"><span class="ot" dir="rtl">𐰋</span></button><small>front</small></span></span> <strong>b</strong> <button type="button" class="ayrinti yazi" aria-label="b: Details">Details</button></li>
         <li><span class="cift"><span class="tek"><button type="button" class="harf" data-tur="back" aria-label="Copy the letter back d"><span class="ot" dir="rtl">𐰑</span></button><small>back</small></span><span class="tek"><button type="button" class="harf" data-tur="front" aria-label="Copy the letter front d"><span class="ot" dir="rtl">𐰓</span></button><small>front</small></span></span> <strong>d</strong> <button type="button" class="ayrinti yazi" aria-label="d: Details">Details</button></li>
         <li><span class="cift"><span class="tek"><button type="button" class="harf" data-tur="back" aria-label="Copy the letter back g"><span class="ot" dir="rtl">𐰍</span></button><small>back</small></span><span class="tek"><button type="button" class="harf" data-tur="front" aria-label="Copy the letter front g"><span class="ot" dir="rtl">𐰏</span></button><small>front</small></span></span> <strong>g</strong> <button type="button" class="ayrinti yazi" aria-label="g: Details">Details</button></li>
@@ -59,7 +61,7 @@
       </ul>
       <p>The back form goes with a, ı, o, u; the front form with e, i, ö, ü.</p>
       <h3>Single-form consonants</h3>
-      <ul class="harfler">
+      <ul class="harfler bes">
         <li><span class="cift"><span class="tek"><button type="button" class="harf" aria-label="Copy the letter ç"><span class="ot" dir="rtl">𐰲</span></button><small>copy</small></span></span> <strong>ç</strong> <button type="button" class="ayrinti yazi" aria-label="ç: Details">Details</button></li>
         <li><span class="cift"><span class="tek"><button type="button" class="harf" aria-label="Copy the letter m"><span class="ot" dir="rtl">𐰢</span></button><small>copy</small></span></span> <strong>m</strong> <button type="button" class="ayrinti yazi" aria-label="m: Details">Details</button></li>
         <li><span class="cift"><span class="tek"><button type="button" class="harf" aria-label="Copy the letter p"><span class="ot" dir="rtl">𐰯</span></button><small>copy</small></span></span> <strong>p</strong> <button type="button" class="ayrinti yazi" aria-label="p: Details">Details</button></li>
@@ -67,7 +69,7 @@
         <li><span class="cift"><span class="tek"><button type="button" class="harf" aria-label="Copy the letter z"><span class="ot" dir="rtl">𐰔</span></button><small>copy</small></span></span> <strong>z</strong> <button type="button" class="ayrinti yazi" aria-label="z: Details">Details</button></li>
       </ul>
       <h3>Combined letters</h3>
-      <ul class="harfler">
+      <ul class="harfler dort">
         <li><span class="cift"><span class="tek"><button type="button" class="harf" aria-label="Copy the letter ng"><span class="ot" dir="rtl">𐰭</span></button><small>copy</small></span></span> <strong>ng</strong> <button type="button" class="ayrinti yazi" aria-label="ng: Details">Details</button></li>
         <li><span class="cift"><span class="tek"><button type="button" class="harf" aria-label="Copy the letter nç"><span class="ot" dir="rtl">𐰨</span></button><small>copy</small></span></span> <strong>nç</strong> <button type="button" class="ayrinti yazi" aria-label="nç: Details">Details</button></li>
         <li><span class="cift"><span class="tek"><button type="button" class="harf" aria-label="Copy the letter nt, nd"><span class="ot" dir="rtl">𐰦</span></button><small>copy</small></span></span> <strong>nt, nd</strong> <button type="button" class="ayrinti yazi" aria-label="nt, nd: Details">Details</button></li>
@@ -88,12 +90,6 @@
           <li><a href="https://www.unicode.org/charts/PDF/U10C00.pdf">Old Turkic code chart</a>, The Unicode Standard.</li>
         </ul>
       </section>
-
-
-      <footer>
-        Every vowel is written; the abbreviations of the old inscriptions are not applied. Reading back to Latin letters is approximate.
-        · <a href="https://miiirac.dev">miiirac.dev</a>
-      </footer>
     </main>
     <aside aria-label="Signature">
       <figure class="imza">
@@ -102,6 +98,11 @@
       </figure>
     </aside>
   </div>
+  <footer>
+    <p>Every vowel is written; the abbreviations of the old inscriptions are not applied. Reading back to Latin letters is approximate.</p>
+    <p><a href="https://miiirac.dev">miiirac.dev</a></p>
+    <div class="motif" aria-hidden="true"><i>𐰀</i><i>𐰃</i><i>𐰆</i><i>𐰇</i><i>𐰉</i><i>𐰋</i><i>𐰑</i><i>𐰓</i><i>𐰍</i><i>𐰏</i><i>𐰴</i><i>𐰚</i><i>𐰞</i><i>𐰠</i><i>𐰣</i><i>𐰤</i><i>𐰺</i><i>𐰼</i><i>𐰽</i><i>𐰾</i><i>𐱃</i><i>𐱅</i><i>𐰖</i><i>𐰘</i><i>𐰲</i><i>𐰢</i><i>𐰯</i><i>𐱁</i><i>𐰔</i><i>𐰭</i><i>𐰨</i><i>𐰦</i><i>𐰡</i></div>
+  </footer>
   <script type="module" src="/harfler.js"></script>
 </body>
 </html>

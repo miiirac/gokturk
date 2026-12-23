@@ -1,5 +1,6 @@
 // Sayfa betiklerinin ortak parçaları: düğme bildirimi, panoya kopyalama, PNG çizme, indirme ve paylaşma
 import { AYRAC } from '/ceviri.js';
+import { kaydir, tasaDiz } from '/araclar.js';
 
 export const $ = s => document.querySelector(s);
 export const dil = document.documentElement.lang;
@@ -29,6 +30,10 @@ export function indirDosya(blob, ad) {
 
 export const renk = ad => getComputedStyle(document.documentElement).getPropertyValue(ad);
 export const otYazi = boy => `${boy}px "Noto Sans Old Turkic", Inter, sans-serif`;
+export const latinYazi = boy => `600 ${boy}px Fraunces, Georgia, serif`;
+const olcum = document.createElement('canvas').getContext('2d');
+// 1 px'lik yazının genişliği; büyük ölçülüp bölünür, küçük boyda yuvarlanmasın
+export const olcucu = yazi => { olcum.font = yazi(100); return metin => { olcum.font = yazi(100); return olcum.measureText(metin).width / 100; }; };
 const png = canvas => new Promise((tamam, hata) => canvas.toBlob(b => b ? tamam(b) : hata(new Error('canvas boyut sınırı')), 'image/png'));
 
 // İndir / görseli kopyala / paylaş düğmeleri; ciz() bir canvas (ya da sözünü) verir. Tarayıcının yapamadığı düğme gizli kalır.
@@ -62,26 +67,47 @@ export function gorselDugmeleri({ indir, gorsel, paylas }, ciz) {
   }
 }
 
-// çeviri sonucunun görseli
+// çeviri sonucunun görseli: ekrandaki yatık taş. Taşa sığmayan uzun metin düz zemine yazılır.
 export async function metinCiz(metin, rtl) {
-  const W = 1200, P = 64;
-  let font = otYazi(56), LH = 84;
-  await document.fonts.load(font, metin);
-  const c = document.createElement('canvas'), x = c.getContext('2d');
-  const sep = rtl ? ':' : ' ';
-  x.font = font;
-  // satırları kelime kelime kaydır
-  const lines = metin.split('\n').flatMap(p => p.split(rtl ? AYRAC : ' ').reduce((ls, w) => {
-    const t = ls.at(-1) ? ls.at(-1) + sep + w : w;
-    if (!ls.at(-1) || x.measureText(t).width <= W - 2 * P) ls[ls.length - 1] = t; else ls.push(w);
-    return ls;
-  }, ['']));
+  const yazi = rtl ? otYazi : latinYazi;
+  await document.fonts.load(yazi(100), metin);
+  const c = document.createElement('canvas'), x = c.getContext('2d'), olc = olcucu(yazi);
+  const hizala = font => Object.assign(x, { font, direction: rtl ? 'rtl' : 'ltr', textAlign: 'start', textBaseline: 'middle' });
+  // yazı alanı style.css'teki .yuz ile aynı oranlarda
+  const W = 1600, H = 800, T = { x: 80, y: 112, en: 1440, boy: 576 };
+  const Y = { x: T.x + T.en * .035, y: T.y + T.boy * .08, en: T.en * .63, boy: T.boy * .84 }, PAY = Y.en * .025;
+  const d = tasaDiz(metin, Y.en - 2 * PAY, Y.boy, olc, { rtl, enKucuk: 40 });
+  const tas = d.tasti ? null : await tasResmi().catch(() => null);
+  if (tas) {
+    c.width = W; c.height = H;
+    x.fillStyle = renk('--bg'); x.fillRect(0, 0, W, H);
+    x.save();
+    Object.assign(x, { shadowColor: 'rgb(0 0 0 / .6)', shadowBlur: 40, shadowOffsetY: 24 });
+    x.drawImage(tas, T.x, T.y, T.en, T.boy);
+    x.restore();
+    const adim = Y.boy / d.n;
+    for (let i = 0; i <= d.n; i++) {
+      x.fillStyle = renk('--oyuk'); x.fillRect(Y.x, Y.y + i * adim, Y.en, 2);
+      x.fillStyle = 'rgb(143 136 116 / .33)'; x.fillRect(Y.x, Y.y + i * adim + 2, Y.en, 2);
+    }
+    hizala(yazi(d.yazi));
+    const k = Math.max(1, d.yazi / 50);
+    for (const [kay, dolgu] of [[k, '#8a836f'], [-k, renk('--oyuk')], [0, renk('--kazi')]]) {
+      x.fillStyle = dolgu;
+      d.satirlar.forEach((s, i) => x.fillText(s.trimEnd(), (rtl ? Y.x + Y.en - PAY : Y.x + PAY) + kay, Y.y + adim * (i + .5) + kay));
+    }
+    return c;
+  }
+  const P = 64, G = 1200;
+  let boy = 56, LH = 84;
+  const lines = kaydir(metin, (G - 2 * P) / boy, olc, rtl);
   // tek başına sığmayan kelime varsa bütün yazı ona göre küçülür
-  const oran = Math.min(1, (W - 2 * P) / Math.max(...lines.map(l => x.measureText(l).width)));
-  font = otYazi(56 * oran); LH *= oran;
-  c.width = W; c.height = 2 * P + lines.length * LH; // boyut değişince bağlam sıfırlanır, ayarlar aşağıda
-  x.fillStyle = renk('--bg'); x.fillRect(0, 0, W, c.height);
-  Object.assign(x, { font, fillStyle: renk('--ink'), direction: rtl ? 'rtl' : 'ltr', textAlign: 'start', textBaseline: 'middle' });
-  lines.forEach((l, i) => x.fillText(l, rtl ? W - P : P, P + LH * i + LH / 2));
+  const oran = Math.min(1, (G - 2 * P) / boy / Math.max(...lines.map(olc)));
+  boy *= oran; LH *= oran;
+  c.width = G; c.height = 2 * P + lines.length * LH; // boyut değişince bağlam sıfırlanır, ayarlar aşağıda
+  x.fillStyle = renk('--bg'); x.fillRect(0, 0, G, c.height);
+  hizala(yazi(boy)); x.fillStyle = renk('--ink');
+  lines.forEach((l, i) => x.fillText(l, rtl ? G - P : P, P + LH * i + LH / 2));
   return c;
 }
+const tasResmi = async () => { const r = new Image(); r.src = '/tas-yatik.webp'; await r.decode(); return r; };

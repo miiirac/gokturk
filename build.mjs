@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { toGokturk, V, PAIR, ONE, SUB, DIGER, AZ, TURKMEN } from './ceviri.js';
 import { ORNEKLER, ayniYazilanlar } from './kelimeler.js';
 import { BILGILER, bilgiHtml, esc } from './bilgiler.js';
-import { harita, zamanCizelgesi, yazitListesi } from './yazitlar.js';
+import { harita, zamanCizelgesi, yazitListesi, anitlar, yuzler } from './yazitlar.js';
 
 export const SITE = 'https://gokturk.miiirac.dev';
 const KOK = dirname(fileURLToPath(import.meta.url));
@@ -21,6 +21,7 @@ const DIL = {
     dipnot: 'Bütün ünlüler yazılır; eski yazıtlardaki kısaltmalar uygulanmaz. Geri çeviri yaklaşık bir okumadır.',
     yan: 'Günün bilgisi ve imza', imza: "Mustafa Kemal Atatürk'ün imzası",
     etiket: 'Türkçe yaz ya da Göktürk metni yapıştır', ipucu: 'Adını ya da bir cümle yaz', rastgele: 'Rastgele örnek', sayi: 'Sayıları yazıya çevir',
+    isimEtiketi: 'Adını yaz', isim: 'Zeynep',
     kopyala: 'Kopyala', paylas: 'Paylaş', indir: 'PNG indir', gorsel: 'Görseli kopyala', baglanti: 'Bağlantıyı kopyala', dinle: 'Dinle',
     unluler: 'Ünlüler', ciftler: 'Kalın ve ince ünsüzler', tekler: 'Tek biçimli ünsüzler', birlesik: 'Birleşik harfler',
     kalin: 'kalın', ince: 'ince', harfKopyala: 'kopyala', ayrinti: 'Ayrıntı', harfEtiketi: ses => `${ses} harfini kopyala`,
@@ -58,19 +59,23 @@ const gorselDugmeleri = t => `<button type="button" id="paylas" hidden>${t.payla
     <button type="button" id="indir">${t.indir}</button>
     <button type="button" id="gorsel" hidden>${t.gorsel}</button>`;
 
-const cevirici = dil => {
+// taş: üstündeki yazı #cikti'nin aynısıdır, ekran okuyucuya bir kez okunsun diye gizli. Harfleri app.js dizer.
+const anit = (ic = '<div class="ot" id="tas-yazi" dir="rtl"></div>') => `<div class="anit" aria-hidden="true"><div class="yuz">${ic}</div></div>`;
+
+const cevirici = (dil, isim) => {
   const t = DIL[dil];
-  return `<div>
-  <div class="ust">
-    <label for="girdi">${t.etiket}</label>
-    <span class="ust-dugmeler">
-      ${t.sayi ? `<button type="button" id="sayi" class="yazi" hidden>${t.sayi}</button>\n      ` : ''}<button type="button" id="rastgele" class="yazi">${t.rastgele}</button>
-    </span>
+  return `<div class="cevir" id="cevir">
+  <div class="giris">
+    <div class="ust">
+      <label for="girdi">${isim ? t.isimEtiketi : t.etiket}</label>
+      <span class="ust-dugmeler${isim ? ' isim' : ''}">
+        ${t.sayi ? `<button type="button" id="sayi" class="yazi" hidden>${t.sayi}</button>\n        ` : ''}<button type="button" id="rastgele" class="yazi">${t.rastgele}</button>
+      </span>
+    </div>
+    <textarea id="girdi" spellcheck="false" rows="1" placeholder="${t.ipucu}">${isim ? t.isim : ORNEKLER[dil][0]}</textarea>
   </div>
-  <textarea id="girdi" spellcheck="false" rows="1" placeholder="${t.ipucu}">${ORNEKLER[dil][0]}</textarea>
-</div>
-<div class="tas">
   <output id="cikti" class="out" for="girdi" aria-live="polite"></output>
+  ${anit()}
   <div class="actions">
     <button type="button" id="kopyala" class="ana">${t.kopyala}</button>
     ${gorselDugmeleri(t)}
@@ -80,8 +85,8 @@ const cevirici = dil => {
 </div>`;
 };
 
-// süs: kaynaklı, özgün harfli yazıt metni bulunamadı (docs/kaynaklar.md)
-const MOTIF = '𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · '.repeat(10).trim();
+// süs: alfabenin kendisi. Kaynaklı, özgün harfli yazıt metni bulunamadı (docs/kaynaklar.md)
+const MOTIF = [...new Set([...Object.values(V), ...Object.values(PAIR).flat(), ...Object.values(ONE)])].map(h => `<i>${h}</i>`).join('');
 
 export const adres = slug => SITE + yol(slug);
 
@@ -94,15 +99,15 @@ export function alfabeTablosu(dil = 'tr') {
   const grupla = o => [...o.reduce((m, [ses, h]) => m.set(h, [...(m.get(h) ?? []), ses]), new Map())];
   const harf = (h, ses, tur) => `<span class="tek"><button type="button" class="harf"${tur ? ` data-tur="${tur}"` : ''} aria-label="${t.harfEtiketi(tur ? `${tur} ${ses}` : ses)}">${ot(h)}</button><small>${tur ?? t.harfKopyala}</small></span>`;
   const kart = (ses, harfler) => `<li><span class="cift">${harfler}</span> <strong>${ses}</strong> <button type="button" class="ayrinti yazi" aria-label="${ses}: ${t.ayrinti}">${t.ayrinti}</button></li>`;
-  const liste = (baslik, kartlar) => `<h3>${baslik}</h3>\n<ul class="harfler">\n  ${kartlar.join('\n  ')}\n</ul>`;
+  const liste = (baslik, sinif, kartlar) => `<h3>${baslik}</h3>\n<ul class="harfler ${sinif}">\n  ${kartlar.join('\n  ')}\n</ul>`;
   const tek = ([h, s]) => kart(s.join(', '), harf(h, s.join(', ')));
   const birler = Object.entries(ONE);
   return `<div class="alfabe">
-${liste(t.unluler, grupla(Object.entries(V)).map(tek))}
-${liste(t.ciftler, Object.entries(PAIR).map(([s, [k, i]]) => kart(s, harf(k, s, t.kalin) + harf(i, s, t.ince))))}
+${liste(t.unluler, 'dort', grupla(Object.entries(V)).map(tek))}
+${liste(t.ciftler, 'ciftler', Object.entries(PAIR).map(([s, [k, i]]) => kart(s, harf(k, s, t.kalin) + harf(i, s, t.ince))))}
 <p>${t.kural}</p>
-${liste(t.tekler, grupla(birler.filter(([s]) => s.length === 1)).map(tek))}
-${liste(t.birlesik, grupla(birler.filter(([s]) => s.length === 2)).map(tek))}
+${liste(t.tekler, 'bes', grupla(birler.filter(([s]) => s.length === 1)).map(tek))}
+${liste(t.birlesik, 'dort', grupla(birler.filter(([s]) => s.length === 2)).map(tek))}
 ${t.yakin ? `<p>${t.yakin}: ${oklar(SUB)}.</p>\n` : ''}</div>`;
 }
 
@@ -127,12 +132,13 @@ const ayniListesi = () => ayniYazilanlar().map(([g, k]) => `<li>${ot(g)} <strong
 
 // sayfalar/*.html içindeki <!-- ad --> yer tutucuları
 const YER = {
-  cevirici, 'alfabe-tablosu': alfabeTablosu,
+  cevirici: dil => cevirici(dil), 'cevirici-isim': dil => cevirici(dil, true), 'alfabe-tablosu': alfabeTablosu,
+  'devrik-tas': () => anit(`<div class="ot" dir="rtl">${toGokturk('yol yok')}</div>`),
   'gorsel-dugmeleri': dil => gorselDugmeleri(DIL[dil]),
   'diger-harfler': () => oklar(DIGER), 'azerbaycan-harfleri': () => oklar(AZ), 'turkmen-harfleri': () => oklar(TURKMEN),
   'calisma-satirlari': calismaSatirlari, 'kelime-satirlari': () => kareler('', 10, 4), // harfleri calisma.js yazar
   'bilgi-arsivi': bilgiArsivi, 'ayni-yazilanlar': ayniListesi,
-  harita, 'zaman-cizelgesi': zamanCizelgesi, 'yazit-listesi': yazitListesi,
+  anitlar, yuzler, harita, 'zaman-cizelgesi': zamanCizelgesi, 'yazit-listesi': yazitListesi,
 };
 
 export function parcala(metin, dosya) {
@@ -150,22 +156,26 @@ export function genislet(govde, dil = 'tr') {
     .replace(/\{\{gt:(.+?)\}\}/g, (_, m) => ot(toGokturk(m, dil))) };
 }
 
+// kazıma: harfin sol üst kenarı gölgede, sağ alt kenarı ışıkta. Canlı metne uygulanır, metin seçilebilir kalır.
+const OYMA = `<svg width="0" height="0" class="gorunmez" aria-hidden="true"><filter id="oyma" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB"><feOffset in="SourceAlpha" dx="2" dy="2.5"/><feGaussianBlur stdDeviation="1.2" result="b"/><feComposite in="SourceAlpha" in2="b" operator="out" result="i"/><feFlood flood-color="#0b0a08" flood-opacity=".95"/><feComposite in2="i" operator="in" result="golge"/><feOffset in="SourceAlpha" dx="1" dy="1.4" result="d"/><feFlood flood-color="#b8ad94" flood-opacity=".6"/><feComposite in2="d" operator="in" result="dudak"/><feMerge><feMergeNode in="dudak"/><feMergeNode in="SourceGraphic"/><feMergeNode in="golge"/></feMerge></filter></svg>`;
+// Kül Tigin Yazıtı'nın tepesindeki kağan damgası; genellikle dağ keçisi diye yorumlanır
+const DAMGA = '<svg viewBox="10 -8 215 290" aria-hidden="true"><path d="M140 22C118 4 84 12 72 48C62 80 68 124 40 138C62 136 72 156 75 178L178 167L209 264M75 178L55 268L26 265M172 38L170 168"/></svg>';
+
 export function sayfa({ slug, baslik, aciklama, govde }) {
   const dil = dilOf(slug), t = DIL[dil], { html } = genislet(govde, dil);
-  const cevirici = html.includes('id="girdi"'), betikler = [];
+  const cevirici = html.includes('id="girdi"'), genis = cevirici || html.includes('class="eksen"'), betikler = [];
   if (dil === 'tr') betikler.push('gunun-bilgisi');
   if (cevirici) betikler.push('app');
   if (html.includes('class="harf"')) betikler.push('harfler');
   if (BETIK[slug]) betikler.push(BETIK[slug]);
   const title = ['index', 'en'].includes(slug) ? baslik : `${baslik} · ${t.site}`;
-  const nav = t.nav.map(([s, ad]) => `<a href="${yol(s)}"${s === slug ? ' aria-current="page"' : ''}>${ad}</a>`).join('\n        ');
+  const nav = t.nav.map(([s, ad]) => `<a href="${yol(s)}"${s === slug ? ' aria-current="page"' : ''}>${ad}</a>`).join('\n      ');
   const cift = CEVRILMIS.find(c => c.includes(slug));
   const cevrilmis = cift ? '\n  ' + [['tr', cift[0]], ['en', cift[1]], ['x-default', cift[0]]].map(([d, s]) => `<link rel="alternate" hreflang="${d}" href="${adres(s)}">`).join('\n  ') : '';
   const alt = dil === 'en' ? '' : `
-      <nav class="alt" aria-label="Araçlar ve yazılar">
-        ${ALT.map(([baslik, l]) => `<div><p>${baslik}</p><ul>${l.map(([s, ad]) => `<li><a href="${yol(s)}"${s === slug ? ' aria-current="page"' : ''}>${ad}</a></li>`).join('')}</ul></div>`).join('\n        ')}
-      </nav>
-`;
+    <nav class="alt" aria-label="Araçlar ve yazılar">
+      ${ALT.map(([baslik, l]) => `<div><p>${baslik}</p><ul>${l.map(([s, ad]) => `<li><a href="${yol(s)}"${s === slug ? ' aria-current="page"' : ''}>${ad}</a></li>`).join('')}</ul></div>`).join('\n      ')}
+    </nav>`;
   return `<!doctype html>
 <html lang="${dil}">
 <head>
@@ -182,25 +192,21 @@ export function sayfa({ slug, baslik, aciklama, govde }) {
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500&family=Noto+Sans+Old+Turkic&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Old+Turkic&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <div class="motif" aria-hidden="true">${MOTIF}</div>
-  <div class="sayfa${cevirici ? ' genis' : ''}">
+  ${OYMA}
+  <header class="bas">
+    <a class="ad" href="${yol(t.nav[0][0])}">${DAMGA}<span>Göktürk</span></a>
+    <nav aria-label="${t.gezinme}">
+      ${nav}${dil === 'en' ? `
+      <a href="${yol(cift[0])}" lang="tr" hreflang="tr">Türkçe</a>` : ''}
+    </nav>
+  </header>
+  <div class="sayfa${genis ? ' genis' : ''}${['index', 'en'].includes(slug) ? ' ev' : ''}${slug === '404' ? ' yok' : ''}">
     <main>
-      <nav aria-label="${t.gezinme}">
-        ${nav}${dil === 'en' ? `
-        <a href="${yol(cift[0])}" lang="tr" hreflang="tr">Türkçe</a>` : ''}
-      </nav>
-
 ${html.replace(/^(?=.)/gm, '      ')}
-
-${alt}
-      <footer>
-        ${t.dipnot}
-        ${dil === 'tr' ? `· <a href="${yol(cift?.[1] ?? 'en')}" lang="en" hreflang="en">English</a> ` : ''}· <a href="https://miiirac.dev">miiirac.dev</a>
-      </footer>
     </main>
     <aside aria-label="${t.yan}">${dil === 'en' ? '' : `
       <section class="bilgi" id="gunun-bilgisi">
@@ -212,6 +218,11 @@ ${bilgiHtml(BILGILER[0]).replace(/^/gm, '        ')}
       </figure>
     </aside>
   </div>
+  <footer>${alt}
+    <p>${t.dipnot}</p>
+    <p>${dil === 'tr' ? `<a href="${yol(cift?.[1] ?? 'en')}" lang="en" hreflang="en">English</a> ` : ''}<a href="https://miiirac.dev">miiirac.dev</a></p>
+    <div class="motif" aria-hidden="true">${MOTIF}</div>
+  </footer>
 ${betikler.map(b => `  <script type="module" src="/${b}.js"></script>\n`).join('')}${ANALYTICS_TOKEN ? `  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${ANALYTICS_TOKEN}"}'></script>\n` : ''}</body>
 </html>
 `;

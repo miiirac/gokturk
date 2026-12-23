@@ -14,35 +14,38 @@
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500&family=Noto+Sans+Old+Turkic&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Old+Turkic&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <div class="motif" aria-hidden="true">𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 ·</div>
+  <svg width="0" height="0" class="gorunmez" aria-hidden="true"><filter id="oyma" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB"><feOffset in="SourceAlpha" dx="2" dy="2.5"/><feGaussianBlur stdDeviation="1.2" result="b"/><feComposite in="SourceAlpha" in2="b" operator="out" result="i"/><feFlood flood-color="#0b0a08" flood-opacity=".95"/><feComposite in2="i" operator="in" result="golge"/><feOffset in="SourceAlpha" dx="1" dy="1.4" result="d"/><feFlood flood-color="#b8ad94" flood-opacity=".6"/><feComposite in2="d" operator="in" result="dudak"/><feMerge><feMergeNode in="dudak"/><feMergeNode in="SourceGraphic"/><feMergeNode in="golge"/></feMerge></filter></svg>
+  <header class="bas">
+    <a class="ad" href="/"><svg viewBox="10 -8 215 290" aria-hidden="true"><path d="M140 22C118 4 84 12 72 48C62 80 68 124 40 138C62 136 72 156 75 178L178 167L209 264M75 178L55 268L26 265M172 38L170 168"/></svg><span>Göktürk</span></a>
+    <nav aria-label="Site">
+      <a href="/">Çevirici</a>
+      <a href="/gokturk-alfabesi/">Alfabe</a>
+      <a href="/gokturkce-isim-yazma/" aria-current="page">İsim yazma</a>
+      <a href="/orhun-yazitlari/">Orhun Yazıtları</a>
+    </nav>
+  </header>
   <div class="sayfa genis">
     <main>
-      <nav aria-label="Site">
-        <a href="/">Çevirici</a>
-        <a href="/gokturk-alfabesi/">Alfabe</a>
-        <a href="/gokturkce-isim-yazma/" aria-current="page">İsim yazma</a>
-        <a href="/orhun-yazitlari/">Orhun Yazıtları</a>
-      </nav>
-
       <h1>Göktürkçe İsim Yazma</h1>
       <p class="lead">Adını aşağıya yaz, Göktürk harfleriyle karşına çıksın. Sonucu kopyalayabilir, PNG olarak indirebilir ya da bağlantısını paylaşabilirsin.</p>
 
-      <div>
-        <div class="ust">
-          <label for="girdi">Türkçe yaz ya da Göktürk metni yapıştır</label>
-          <span class="ust-dugmeler">
-            <button type="button" id="sayi" class="yazi" hidden>Sayıları yazıya çevir</button>
-            <button type="button" id="rastgele" class="yazi">Rastgele örnek</button>
-          </span>
+      <div class="cevir" id="cevir">
+        <div class="giris">
+          <div class="ust">
+            <label for="girdi">Adını yaz</label>
+            <span class="ust-dugmeler isim">
+              <button type="button" id="sayi" class="yazi" hidden>Sayıları yazıya çevir</button>
+              <button type="button" id="rastgele" class="yazi">Rastgele örnek</button>
+            </span>
+          </div>
+          <textarea id="girdi" spellcheck="false" rows="1" placeholder="Adını ya da bir cümle yaz">Zeynep</textarea>
         </div>
-        <textarea id="girdi" spellcheck="false" rows="1" placeholder="Adını ya da bir cümle yaz">Ey Türk gençliği</textarea>
-      </div>
-      <div class="tas">
         <output id="cikti" class="out" for="girdi" aria-live="polite"></output>
+        <div class="anit" aria-hidden="true"><div class="yuz"><div class="ot" id="tas-yazi" dir="rtl"></div></div></div>
         <div class="actions">
           <button type="button" id="kopyala" class="ana">Kopyala</button>
           <button type="button" id="paylas" hidden>Paylaş</button>
@@ -55,17 +58,18 @@
 
       <section>
         <h2>Örnek isimler</h2>
-        <ul class="harfler isimler">
-          <li><span class="ot" dir="rtl">𐰀𐰖𐱁𐰀</span> <strong>Ayşe</strong></li>
-          <li><span class="ot" dir="rtl">𐰔𐰀𐰘𐰤𐰀𐰯</span> <strong>Zeynep</strong></li>
-          <li><span class="ot" dir="rtl">𐰀𐰠𐰃𐰯</span> <strong>Elif</strong></li>
-          <li><span class="ot" dir="rtl">𐰀𐰲𐰀</span> <strong>Ece</strong></li>
-          <li><span class="ot" dir="rtl">𐰓𐰀𐰤𐰃𐰔</span> <strong>Deniz</strong></li>
-          <li><span class="ot" dir="rtl">𐰀𐰢𐰼𐰀</span> <strong>Emre</strong></li>
-          <li><span class="ot" dir="rtl">𐰢𐰆𐰽𐱃𐰀𐰯𐰀</span> <strong>Mustafa</strong></li>
-          <li><span class="ot" dir="rtl">𐰉𐰆𐰺𐰀𐰴</span> <strong>Burak</strong></li>
-          <li><span class="ot" dir="rtl">𐰢𐰀𐰚𐰢𐰀𐱅</span> <strong>Mehmet</strong></li>
-          <li><span class="ot" dir="rtl">𐰲𐰀𐰣</span> <strong>Can</strong></li>
+        <p>İsme dokun, taşa kazınsın.</p>
+        <ul class="isimler">
+          <li><button type="button" class="ornek" value="Ayşe"><span>Ayşe</span> <span class="ot" dir="rtl">𐰀𐰖𐱁𐰀</span></button></li>
+          <li><button type="button" class="ornek" value="Zeynep"><span>Zeynep</span> <span class="ot" dir="rtl">𐰔𐰀𐰘𐰤𐰀𐰯</span></button></li>
+          <li><button type="button" class="ornek" value="Elif"><span>Elif</span> <span class="ot" dir="rtl">𐰀𐰠𐰃𐰯</span></button></li>
+          <li><button type="button" class="ornek" value="Ece"><span>Ece</span> <span class="ot" dir="rtl">𐰀𐰲𐰀</span></button></li>
+          <li><button type="button" class="ornek" value="Deniz"><span>Deniz</span> <span class="ot" dir="rtl">𐰓𐰀𐰤𐰃𐰔</span></button></li>
+          <li><button type="button" class="ornek" value="Emre"><span>Emre</span> <span class="ot" dir="rtl">𐰀𐰢𐰼𐰀</span></button></li>
+          <li><button type="button" class="ornek" value="Mustafa"><span>Mustafa</span> <span class="ot" dir="rtl">𐰢𐰆𐰽𐱃𐰀𐰯𐰀</span></button></li>
+          <li><button type="button" class="ornek" value="Burak"><span>Burak</span> <span class="ot" dir="rtl">𐰉𐰆𐰺𐰀𐰴</span></button></li>
+          <li><button type="button" class="ornek" value="Mehmet"><span>Mehmet</span> <span class="ot" dir="rtl">𐰢𐰀𐰚𐰢𐰀𐱅</span></button></li>
+          <li><button type="button" class="ornek" value="Can"><span>Can</span> <span class="ot" dir="rtl">𐰲𐰀𐰣</span></button></li>
         </ul>
       </section>
 
@@ -79,17 +83,6 @@
         </ul>
         <p>Dövme ya da kazıma gibi kalıcı bir iş için yazımı bir uzmana da göstermeni öneririz: bu çevirici günümüz Türkçesini bütün ünlüleriyle ve sadeleştirilmiş kurallarla yazar, yazıtlardaki yazımı birebir taklit etmez. Ayrıntılar <a href="/gokturk-alfabesi/">Göktürk Alfabesi</a> sayfasında.</p>
       </section>
-
-
-      <nav class="alt" aria-label="Araçlar ve yazılar">
-        <div><p>Araçlar</p><ul><li><a href="/toplu-ceviri/">Toplu çeviri</a></li><li><a href="/gizli-mesaj/">Gizli mesaj</a></li><li><a href="/isim-karti/">İsim kartı ve mühür</a></li><li><a href="/ayni-yazilanlar/">Aynı yazılanlar</a></li><li><a href="/calisma-kagidi/">Çalışma kâğıdı</a></li></ul></div>
-        <div><p>Öğren</p><ul><li><a href="/gokturk-yazisi-nasil-cozuldu/">Yazı nasıl çözüldü?</a></li><li><a href="/dogru-bilinen-yanlislar/">Doğru bilinen yanlışlar</a></li><li><a href="/yazit-haritasi/">Yazıt haritası</a></li><li><a href="/gokturk-bilgileri/">Bütün bilgiler</a></li><li><a href="/harfler-kutu-gorunuyor/">Harfler kutu mu görünüyor?</a></li></ul></div>
-      </nav>
-
-      <footer>
-        Bütün ünlüler yazılır; eski yazıtlardaki kısaltmalar uygulanmaz. Geri çeviri yaklaşık bir okumadır.
-        · <a href="/en/" lang="en" hreflang="en">English</a> · <a href="https://miiirac.dev">miiirac.dev</a>
-      </footer>
     </main>
     <aside aria-label="Günün bilgisi ve imza">
       <section class="bilgi" id="gunun-bilgisi">
@@ -105,6 +98,15 @@
       </figure>
     </aside>
   </div>
+  <footer>
+    <nav class="alt" aria-label="Araçlar ve yazılar">
+      <div><p>Araçlar</p><ul><li><a href="/toplu-ceviri/">Toplu çeviri</a></li><li><a href="/gizli-mesaj/">Gizli mesaj</a></li><li><a href="/isim-karti/">İsim kartı ve mühür</a></li><li><a href="/ayni-yazilanlar/">Aynı yazılanlar</a></li><li><a href="/calisma-kagidi/">Çalışma kâğıdı</a></li></ul></div>
+      <div><p>Öğren</p><ul><li><a href="/gokturk-yazisi-nasil-cozuldu/">Yazı nasıl çözüldü?</a></li><li><a href="/dogru-bilinen-yanlislar/">Doğru bilinen yanlışlar</a></li><li><a href="/yazit-haritasi/">Yazıt haritası</a></li><li><a href="/gokturk-bilgileri/">Bütün bilgiler</a></li><li><a href="/harfler-kutu-gorunuyor/">Harfler kutu mu görünüyor?</a></li></ul></div>
+    </nav>
+    <p>Bütün ünlüler yazılır; eski yazıtlardaki kısaltmalar uygulanmaz. Geri çeviri yaklaşık bir okumadır.</p>
+    <p><a href="/en/" lang="en" hreflang="en">English</a> <a href="https://miiirac.dev">miiirac.dev</a></p>
+    <div class="motif" aria-hidden="true"><i>𐰀</i><i>𐰃</i><i>𐰆</i><i>𐰇</i><i>𐰉</i><i>𐰋</i><i>𐰑</i><i>𐰓</i><i>𐰍</i><i>𐰏</i><i>𐰴</i><i>𐰚</i><i>𐰞</i><i>𐰠</i><i>𐰣</i><i>𐰤</i><i>𐰺</i><i>𐰼</i><i>𐰽</i><i>𐰾</i><i>𐱃</i><i>𐱅</i><i>𐰖</i><i>𐰘</i><i>𐰲</i><i>𐰢</i><i>𐰯</i><i>𐱁</i><i>𐰔</i><i>𐰭</i><i>𐰨</i><i>𐰦</i><i>𐰡</i></div>
+  </footer>
   <script type="module" src="/gunun-bilgisi.js"></script>
   <script type="module" src="/app.js"></script>
 </body>
