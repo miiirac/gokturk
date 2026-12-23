@@ -1,0 +1,43 @@
+<!-- baslik: Göktürkçe Gizli Mesaj Gönder | aciklama: Mesajını yaz, bağlantıyı arkadaşına gönder. Açınca yalnız Göktürk harflerini görür; ne yazdığını kendisi çözmeye çalışır. -->
+<h1>Gizli mesaj</h1>
+
+<div id="yazma" class="grup">
+  <p class="lead bitisik">Mesajını yaz, bağlantıyı gönder. Arkadaşın yalnız Göktürk harflerini görür ve çözmeye çalışır.</p>
+  <p id="bozuk" class="uyari" role="alert" hidden>Bu bağlantıdaki mesaj okunamadı. Bağlantı eksik kopyalanmış olabilir; istersen yeni bir mesaj yaz.</p>
+  <div>
+    <label for="mesaj">Mesajın</label>
+    <textarea id="mesaj" spellcheck="false" rows="1" maxlength="300">Yarın akşam bize gel</textarea>
+  </div>
+  <div class="tas">
+    <span id="onizleme" class="ot" dir="rtl"></span>
+  </div>
+  <div class="actions sikisik"><button type="button" id="baglanti" class="ana">Gizli bağlantıyı kopyala</button></div>
+  <p class="kucuk">Bu bir oyundur, şifreleme değildir: mesaj bağlantının içinde durur ve bilen biri açabilir. Parola ya da özel bilgi yazma.</p>
+</div>
+
+<div id="okuma" class="grup" hidden>
+  <p class="lead bitisik">Sana Göktürk harfleriyle bir mesaj var. Ne yazdığını çözebilir misin?</p>
+  <div class="tas"><span id="gizli" class="ot" dir="rtl"></span></div>
+  <form id="tahmin-formu" class="grup" autocomplete="off">
+    <div>
+      <label for="tahmin">Tahminin (sağdan sola oku, soldan sağa yaz)</label>
+      <input id="tahmin" type="text" maxlength="400" spellcheck="false" autocapitalize="off">
+    </div>
+    <div class="actions sikisik">
+      <button type="submit" class="ana">Kontrol et</button>
+      <button type="button" id="cevabi-goster">Cevabı göster</button>
+      <button type="button" id="yeni">Ben de mesaj yazayım</button>
+    </div>
+  </form>
+  <p id="sonuc" role="status"></p>
+  <ol id="kelimeler" class="kelimeler"></ol>
+  <p id="cevap" class="cevap" aria-live="polite"></p>
+  <p class="kucuk">a ile e, ı ile i, o ile u, ö ile ü aynı harfle yazılır. Bu yüzden aynı yazılan her tahmin doğru sayılır.</p>
+</div>
+
+<noscript><p>Bu araç JavaScript ile çalışır.</p></noscript>
+
+<section>
+  <h2>Harf anahtarı</h2>
+  <!-- alfabe-tablosu -->
+</section>

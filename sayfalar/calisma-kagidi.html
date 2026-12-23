@@ -1,0 +1,18 @@
+<!-- baslik: Göktürk Alfabesi Çalışma Kâğıdı (Yazdırılabilir) | aciklama: Göktürk harflerini yazma alıştırması: her harf için örnek, üstünden geçilecek silik harfler ve boş kutular. A4 yazdır ya da PDF olarak kaydet. -->
+<h1>Çalışma kâğıdı</h1>
+<p class="lead yazdirma">Yazdır, silik harflerin üstünden geç, sonra boş kutuları kendin doldur. Satırlar yazının yönüyle, sağdan sola ilerler.</p>
+
+<div class="yazdirma grup">
+  <div>
+    <label for="kelime">Kendi kelimen (boşsa bütün alfabe)</label>
+    <input id="kelime" type="text" maxlength="14" spellcheck="false" autocomplete="off">
+  </div>
+  <div class="actions sikisik"><button type="button" id="yazdir" class="ana">Yazdır</button></div>
+</div>
+
+<ol id="alfabe-satirlari" class="calisma">
+<!-- calisma-satirlari -->
+</ol>
+<div id="kelime-satirlari" class="kelime-kagidi" dir="rtl" hidden>
+<!-- kelime-satirlari -->
+</div>

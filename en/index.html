@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Göktürk (Old Turkic) translator: write your name in Orkhon runes</title>
+  <meta name="description" content="Type a name or a sentence and see it in the Göktürk (Old Turkic, Orkhon) script. Copy it, share it or download it as an image.">
+  <link rel="canonical" href="https://gokturk.miiirac.dev/en/">
+  <link rel="alternate" hreflang="tr" href="https://gokturk.miiirac.dev/">
+  <link rel="alternate" hreflang="en" href="https://gokturk.miiirac.dev/en/">
+  <link rel="alternate" hreflang="x-default" href="https://gokturk.miiirac.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://gokturk.miiirac.dev/en/">
+  <meta property="og:title" content="Göktürk (Old Turkic) translator: write your name in Orkhon runes">
+  <meta property="og:description" content="Type a name or a sentence and see it in the Göktürk (Old Turkic, Orkhon) script. Copy it, share it or download it as an image.">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Old+Turkic&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <svg width="0" height="0" class="gorunmez" aria-hidden="true"><filter id="oyma" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB"><feOffset in="SourceAlpha" dx="2" dy="2.5"/><feGaussianBlur stdDeviation="1.2" result="b"/><feComposite in="SourceAlpha" in2="b" operator="out" result="i"/><feFlood flood-color="#0b0a08" flood-opacity=".95"/><feComposite in2="i" operator="in" result="golge"/><feOffset in="SourceAlpha" dx="1" dy="1.4" result="d"/><feFlood flood-color="#b8ad94" flood-opacity=".6"/><feComposite in2="d" operator="in" result="dudak"/><feMerge><feMergeNode in="dudak"/><feMergeNode in="SourceGraphic"/><feMergeNode in="golge"/></feMerge></filter></svg>
+  <header class="bas">
+    <a class="ad" href="/en/"><svg viewBox="10 -8 215 290" aria-hidden="true"><path d="M140 22C118 4 84 12 72 48C62 80 68 124 40 138C62 136 72 156 75 178L178 167L209 264M75 178L55 268L26 265M172 38L170 168"/></svg><span>Göktürk</span></a>
+    <nav aria-label="Site">
+      <a href="/en/" aria-current="page">Translator</a>
+      <a href="/en/alphabet/">Alphabet</a>
+      <a href="/" lang="tr" hreflang="tr">Türkçe</a>
+    </nav>
+  </header>
+  <div class="sayfa genis ev">
+    <main>
+      <h1>Write in Göktürk letters</h1>
+      <p class="lead">Type and see your words in the Old Turkic script of the Orkhon inscriptions. Paste Old Turkic text to read it back in Latin letters.</p>
+
+      <div class="cevir" id="cevir">
+        <div class="giris">
+          <div class="ust">
+            <label for="girdi">Type a name or a sentence, or paste Old Turkic text</label>
+            <span class="ust-dugmeler">
+              <button type="button" id="rastgele" class="yazi">Random example</button>
+            </span>
+          </div>
+          <textarea id="girdi" spellcheck="false" rows="1" placeholder="Type your name">Hello world</textarea>
+        </div>
+        <output id="cikti" class="out" for="girdi" aria-live="polite"></output>
+        <div class="anit" aria-hidden="true"><div class="yuz"><div class="ot" id="tas-yazi" dir="rtl"></div></div></div>
+        <div class="actions">
+          <button type="button" id="kopyala" class="ana">Copy</button>
+          <button type="button" id="paylas" hidden>Share</button>
+          <button type="button" id="indir">Download PNG</button>
+          <button type="button" id="gorsel" hidden>Copy image</button>
+          <button type="button" id="baglanti">Copy link</button>
+          <button type="button" id="dinle" hidden>Listen</button>
+        </div>
+      </div>
+
+      <p class="kucuk tas-notu">On the Orkhon stones, lines run from top to bottom and the letters lie on their side. This stone is inspired by the Kül Tigin inscription; it is not a copy of it.</p>
+
+      <section>
+        <h2>How it works</h2>
+        <ul>
+          <li>It changes the letters, not the language: an English sentence stays English, written with Göktürk letters.</li>
+          <li>The script is read from right to left. Words are separated by two dots.</li>
+          <li>Most consonants have two forms, one for words with back vowels (a, o, u) and one for front vowels (e, i). The translator picks the form from the nearest vowel.</li>
+          <li>English spelling is simplified first: sh → ş, ch → ç, th → t, ph → p, and c becomes k or s.</li>
+          <li>Sounds the script has no letter for use the closest one: f → p, h → k, v and w → b.</li>
+        </ul>
+        <p>For Turkish names use the <a href="/" lang="tr" hreflang="tr">Turkish page</a>: there c is read the Turkish way. The letters are listed in the <a href="/en/alphabet/">alphabet</a>.</p>
+      </section>
+
+      <section>
+        <h2>Before you make it permanent</h2>
+        <p>For a tattoo or an engraving, show the spelling to a specialist first. This translator writes every vowel and uses simplified rules; it does not copy the spelling of the old inscriptions.</p>
+      </section>
+    </main>
+    <aside aria-label="Signature">
+      <figure class="imza">
+        <img src="/imza.svg" alt="Signature of Mustafa Kemal Atatürk" width="572" height="205">
+        <figcaption>Mustafa Kemal Atatürk</figcaption>
+      </figure>
+    </aside>
+  </div>
+  <footer>
+    <p>Every vowel is written; the abbreviations of the old inscriptions are not applied. Reading back to Latin letters is approximate.</p>
+    <p><a href="https://miiirac.dev">miiirac.dev</a></p>
+    <div class="motif" aria-hidden="true"><i>𐰀</i><i>𐰃</i><i>𐰆</i><i>𐰇</i><i>𐰉</i><i>𐰋</i><i>𐰑</i><i>𐰓</i><i>𐰍</i><i>𐰏</i><i>𐰴</i><i>𐰚</i><i>𐰞</i><i>𐰠</i><i>𐰣</i><i>𐰤</i><i>𐰺</i><i>𐰼</i><i>𐰽</i><i>𐰾</i><i>𐱃</i><i>𐱅</i><i>𐰖</i><i>𐰘</i><i>𐰲</i><i>𐰢</i><i>𐰯</i><i>𐱁</i><i>𐰔</i><i>𐰭</i><i>𐰨</i><i>𐰦</i><i>𐰡</i></div>
+  </footer>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

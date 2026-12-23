@@ -14,43 +14,80 @@
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500&family=Noto+Sans+Old+Turkic&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Old+Turkic&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <div class="motif" aria-hidden="true">𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 · 𐱅𐰇𐰼𐰚 · 𐰏𐰇𐰚𐱅𐰇𐰼𐰚 ·</div>
+  <svg width="0" height="0" class="gorunmez" aria-hidden="true"><filter id="oyma" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB"><feOffset in="SourceAlpha" dx="2" dy="2.5"/><feGaussianBlur stdDeviation="1.2" result="b"/><feComposite in="SourceAlpha" in2="b" operator="out" result="i"/><feFlood flood-color="#0b0a08" flood-opacity=".95"/><feComposite in2="i" operator="in" result="golge"/><feOffset in="SourceAlpha" dx="1" dy="1.4" result="d"/><feFlood flood-color="#b8ad94" flood-opacity=".6"/><feComposite in2="d" operator="in" result="dudak"/><feMerge><feMergeNode in="dudak"/><feMergeNode in="SourceGraphic"/><feMergeNode in="golge"/></feMerge></filter></svg>
+  <header class="bas">
+    <a class="ad" href="/"><svg viewBox="10 -8 215 290" aria-hidden="true"><path d="M140 22C118 4 84 12 72 48C62 80 68 124 40 138C62 136 72 156 75 178L178 167L209 264M75 178L55 268L26 265M172 38L170 168"/></svg><span>Göktürk</span></a>
+    <nav aria-label="Site">
+      <a href="/">Çevirici</a>
+      <a href="/gokturk-alfabesi/">Alfabe</a>
+      <a href="/gokturkce-isim-yazma/">İsim yazma</a>
+      <a href="/orhun-yazitlari/" aria-current="page">Orhun Yazıtları</a>
+    </nav>
+  </header>
   <div class="sayfa">
     <main>
-      <nav aria-label="Site">
-        <a href="/">Çevirici</a>
-        <a href="/gokturk-alfabesi/">Alfabe</a>
-        <a href="/gokturkce-isim-yazma/">İsim yazma</a>
-        <a href="/orhun-yazitlari/" aria-current="page">Orhun Yazıtları</a>
-      </nav>
-
       <h1>Orhun Yazıtları</h1>
       <p class="lead">Orhun Yazıtları, Göktürklerin 8. yüzyılda Moğolistan'daki Orhun Vadisi'ne diktiği taş anıtlardır. Türkçenin bilinen en eski metinleri arasındadır ve <a href="/gokturk-alfabesi/">Göktürk alfabesiyle</a> yazılmıştır.</p>
 
       <section>
         <h2>Üç büyük yazıt</h2>
-        <ul>
-          <li><strong>Kül Tigin Yazıtı</strong> (732): Bilge Kağan'ın kardeşi, komutan Kül Tigin (684–731) için dikildi.</li>
-          <li><strong>Bilge Kağan Yazıtı</strong> (735): Göktürk hükümdarı Bilge Kağan (683–734) için dikildi.</li>
-          <li><strong>Tonyukuk Yazıtı</strong>: bilge danışman Tonyukuk için, ötekilerden biraz önce ve daha doğuda dikildi. Tarihi kaynaklarda 716 ile 720'li yıllar arasında farklı verilir.</li>
-        </ul>
+        <figure class="cizim">
+          <svg class="anitlar" viewBox="0 0 900 500" role="img" aria-label="Üç yazıtın boyları bir insanla yan yana: Kül Tigin yaklaşık 3,3 metre, Bilge Kağan yaklaşık 3,7 metre, Tonyukuk'un iki taşı yaklaşık 2,4 ve 2,2 metre, insan 1,7 metre.">
+      <g transform="translate(50 68) scale(0.332)"><path class="govde" d="M4 1000 L8 700 L5 688 L15 250 L16 192 C16 88 98 7 200 7 C262 7 312 33 345 77 L351 92 L371 128 C380 148 384 170 384 192 L386 318 L380 333 L388 420 L391 640 L396 1000 Z"/><path class="cizgi" d="M134 340V198L200 146L266 198V340M60 380V960M107 380V960M154 380V960M200 380V960M246 380V960M293 380V960M340 380V960"/></g><g transform="translate(264 30) scale(0.37)"><path class="govde" d="M4 1000 L8 700 L5 688 L15 250 L16 192 C16 88 98 7 200 7 C262 7 312 33 345 77 L351 92 L371 128 C380 148 384 170 384 192 L386 318 L380 333 L388 420 L391 640 L396 1000 Z"/><path class="cizgi" d="M134 340V198L200 146L266 198V340M60 380V960M107 380V960M154 380V960M200 380V960M246 380V960M293 380V960M340 380V960"/></g>
+      <path class="govde" d="M510 400L513 176L530 160L556 157L574 168L578 400ZM606 400L608 196L622 186L650 183L664 200L667 400Z"/><path class="cizgi ince" d="M527 180V392M544 176V392M561 180V392M622 204V392M637 202V392M652 206V392"/>
+      <path class="insan" d="M800 230a12 12 0 1 0 .1 0M800 254V330M800 330L787 400M800 330L813 400M800 270L780 318M800 270L820 318"/>
+      <path class="zemin" d="M0 400H900"/>
+      <text x="116" y="446">Kül Tigin</text><text class="olcu" x="116" y="484">3,3 m</text><text x="338" y="446">Bilge Kağan</text><text class="olcu" x="338" y="484">3,7 m</text><text x="588" y="446">Tonyukuk</text><text class="olcu" x="588" y="484">2,4 ve 2,2 m</text><text x="800" y="446">insan</text><text class="olcu" x="800" y="484">1,7 m</text>
+      </svg>
+          <figcaption>Boylar yaklaşıktır, kaynaklar farklı ölçüler verir. Tonyukuk'un taşları için 1,7 ile 2,4 metre arasında değerler verilir.</figcaption>
+        </figure>
+        <dl class="yazitlar">
+          <dt>Kül Tigin Yazıtı <span>732</span></dt>
+          <dd>Bilge Kağan'ın kardeşi, komutan Kül Tigin (684–731) için dikildi.</dd>
+          <dt>Bilge Kağan Yazıtı <span>735</span></dt>
+          <dd>Göktürk hükümdarı Bilge Kağan (683–734) için dikildi.</dd>
+          <dt>Tonyukuk Yazıtı <span>716–720'ler</span></dt>
+          <dd>Bilge danışman Tonyukuk için, ötekilerden biraz önce ve daha doğuda dikildi. Yılı kaynaklarda farklı verilir.</dd>
+        </dl>
         <p>Kül Tigin ve Bilge Kağan yazıtlarını Yollıg Tigin yazdı. Kaynaklar onu Bilge Kağan'ın oğlu ya da yeğeni olarak farklı gösterir.</p>
       </section>
 
       <section>
+        <h2>Kül Tigin Yazıtı'nın yüzleri</h2>
+        <p>Taşın dört yüzü de yazılıdır. Göktürk harfli satırlar yukarıdan aşağı iner ve sağdan sola sıralanır; harfler yan yatar. Batı yüzünde Çince bir metin vardır.</p>
+        <figure class="cizim">
+          <svg class="yuzler" viewBox="-2 -2 402 273" role="img" aria-label="Kül Tigin Yazıtı'nın yüzleri ve Göktürk harfli satır sayıları: doğu 40, güney 13, kuzey 13, batıda Çince metnin yanında 2, üç köşede birer satır.">
+      <rect class="govde" x="0" width="132" height="231"/><path class="satir" stroke-dashoffset="0" d="M1.6 5V226"/><path class="satir" stroke-dashoffset="37" d="M4.9 5V226"/><path class="satir" stroke-dashoffset="13" d="M8.3 5V226"/><path class="satir" stroke-dashoffset="50" d="M11.5 5V226"/><path class="satir" stroke-dashoffset="26" d="M14.8 5V226"/><path class="satir" stroke-dashoffset="2" d="M18.1 5V226"/><path class="satir" stroke-dashoffset="39" d="M21.4 5V226"/><path class="satir" stroke-dashoffset="15" d="M24.8 5V226"/><path class="satir" stroke-dashoffset="52" d="M28.0 5V226"/><path class="satir" stroke-dashoffset="28" d="M31.3 5V226"/><path class="satir" stroke-dashoffset="4" d="M34.6 5V226"/><path class="satir" stroke-dashoffset="41" d="M37.9 5V226"/><path class="satir" stroke-dashoffset="17" d="M41.3 5V226"/><path class="satir" stroke-dashoffset="54" d="M44.5 5V226"/><path class="satir" stroke-dashoffset="30" d="M47.8 5V226"/><path class="satir" stroke-dashoffset="6" d="M51.1 5V226"/><path class="satir" stroke-dashoffset="43" d="M54.4 5V226"/><path class="satir" stroke-dashoffset="19" d="M57.8 5V226"/><path class="satir" stroke-dashoffset="56" d="M61.0 5V226"/><path class="satir" stroke-dashoffset="32" d="M64.3 5V226"/><path class="satir" stroke-dashoffset="8" d="M67.6 5V226"/><path class="satir" stroke-dashoffset="45" d="M71.0 5V226"/><path class="satir" stroke-dashoffset="21" d="M74.3 5V226"/><path class="satir" stroke-dashoffset="58" d="M77.5 5V226"/><path class="satir" stroke-dashoffset="34" d="M80.8 5V226"/><path class="satir" stroke-dashoffset="10" d="M84.1 5V226"/><path class="satir" stroke-dashoffset="47" d="M87.4 5V226"/><path class="satir" stroke-dashoffset="23" d="M90.8 5V226"/><path class="satir" stroke-dashoffset="60" d="M94.0 5V226"/><path class="satir" stroke-dashoffset="36" d="M97.3 5V226"/><path class="satir" stroke-dashoffset="12" d="M100.6 5V226"/><path class="satir" stroke-dashoffset="49" d="M103.9 5V226"/><path class="satir" stroke-dashoffset="25" d="M107.3 5V226"/><path class="satir" stroke-dashoffset="1" d="M110.5 5V226"/><path class="satir" stroke-dashoffset="38" d="M113.8 5V226"/><path class="satir" stroke-dashoffset="14" d="M117.1 5V226"/><path class="satir" stroke-dashoffset="51" d="M120.4 5V226"/><path class="satir" stroke-dashoffset="27" d="M123.8 5V226"/><path class="satir" stroke-dashoffset="3" d="M127.0 5V226"/><path class="satir" stroke-dashoffset="40" d="M130.3 5V226"/><text x="66" y="250">Doğu</text><text class="olcu" x="66" y="266">40 satır</text>
+      <rect class="govde" x="137" width="4" height="231"/><path class="satir" stroke-dashoffset="0" d="M139.0 5V226"/>
+      <rect class="govde" x="146" width="46" height="231"/><path class="satir" stroke-dashoffset="0" d="M147.8 5V226"/><path class="satir" stroke-dashoffset="37" d="M151.3 5V226"/><path class="satir" stroke-dashoffset="13" d="M154.8 5V226"/><path class="satir" stroke-dashoffset="50" d="M158.4 5V226"/><path class="satir" stroke-dashoffset="26" d="M161.9 5V226"/><path class="satir" stroke-dashoffset="2" d="M165.5 5V226"/><path class="satir" stroke-dashoffset="39" d="M169.0 5V226"/><path class="satir" stroke-dashoffset="15" d="M172.5 5V226"/><path class="satir" stroke-dashoffset="52" d="M176.1 5V226"/><path class="satir" stroke-dashoffset="28" d="M179.6 5V226"/><path class="satir" stroke-dashoffset="4" d="M183.2 5V226"/><path class="satir" stroke-dashoffset="41" d="M186.7 5V226"/><path class="satir" stroke-dashoffset="17" d="M190.2 5V226"/><text x="169" y="250">Kuzey</text><text class="olcu" x="169" y="266">13 satır</text>
+      <rect class="govde" x="197" width="132" height="231"/><rect class="cerceve" x="209" y="8" width="108" height="215"/><text class="cince" x="263" y="120.5">Çince metin</text><path class="satir" d="M325.5 5V226"/><path class="satir" d="M321 5V226"/><text x="263" y="250">Batı</text><text class="olcu" x="263" y="266">2 satır</text>
+      <rect class="govde" x="334" width="4" height="231"/><path class="satir" stroke-dashoffset="0" d="M336.0 5V226"/>
+      <rect class="govde" x="343" width="46" height="231"/><path class="satir" stroke-dashoffset="0" d="M344.8 5V226"/><path class="satir" stroke-dashoffset="37" d="M348.3 5V226"/><path class="satir" stroke-dashoffset="13" d="M351.8 5V226"/><path class="satir" stroke-dashoffset="50" d="M355.4 5V226"/><path class="satir" stroke-dashoffset="26" d="M358.9 5V226"/><path class="satir" stroke-dashoffset="2" d="M362.5 5V226"/><path class="satir" stroke-dashoffset="39" d="M366.0 5V226"/><path class="satir" stroke-dashoffset="15" d="M369.5 5V226"/><path class="satir" stroke-dashoffset="52" d="M373.1 5V226"/><path class="satir" stroke-dashoffset="28" d="M376.6 5V226"/><path class="satir" stroke-dashoffset="4" d="M380.2 5V226"/><path class="satir" stroke-dashoffset="41" d="M383.7 5V226"/><path class="satir" stroke-dashoffset="17" d="M387.2 5V226"/><text x="366" y="250">Güney</text><text class="olcu" x="366" y="266">13 satır</text>
+      <rect class="govde" x="394" width="4" height="231"/><path class="satir" stroke-dashoffset="0" d="M396.0 5V226"/>
+      </svg>
+          <figcaption>Yüzler yan yana açılmıştır. Her çizgi bir satırı gösterir, yazının kendisi değildir. Aradaki ince şeritler köşelerdir. Toplam 71 satır, Thomsen'in sayımıyla.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Ejder mi, kurt mu?</h2>
+        <p>Kül Tigin Yazıtı'nın tepesindeki kabartma çok aşınmıştır. Kimi araştırmacı orada karşılıklı iki ejder, kimi bir çocuğu emziren kurt görür. Altındaki beş köşeli alanda, genellikle dağ keçisi diye yorumlanan kağan damgası durur; bu sitenin üstündeki işaret odur.</p>
+      </section>
+
+      <section>
         <h2>Bulunuşu ve çözülmesi</h2>
-        <p>Yazıtlar 1889'da Nikolay Yadrintsev'in başkanlık ettiği bir seferde bulundu. Harfleri 1893'te Danimarkalı dil bilimci Vilhelm Thomsen çözdü; metinleri Vasiliy Radloff yayımladı. Thomsen'in Fransızca çevirisi 1899'da çıktı.</p>
+        <p>Yazıtlar 1889'da Nikolay Yadrintsev'in başkanlık ettiği bir seferde bulundu. Harfleri 1893'te Danimarkalı dil bilimci Vilhelm Thomsen çözdü; metinleri Vasiliy Radloff yayımladı. Thomsen'in Fransızca çevirisi 1896'da çıktı. Öyküsü: <a href="/gokturk-yazisi-nasil-cozuldu/">Göktürk yazısı nasıl çözüldü?</a></p>
       </section>
 
       <section>
         <h2>Ne anlatır?</h2>
         <p>Yazıtlar Göktürk Kağanlığı'nın kuruluşunu, yıkılıp yeniden toparlanışını ve Kül Tigin ile Bilge Kağan'ın seferlerini anlatır. Bilge Kağan halkına seslenir; birlik olmayı ve kendi yurdunda kalmayı öğütler.</p>
         <p>Kül Tigin Yazıtı'nın doğu yüzü şöyle başlar. Yazıtta yazılmayan ünlüler parantez içindedir:</p>
-        <blockquote>
+        <blockquote class="baski">
           <p><em>üze kök t(e)ñri (a)sra y(a)g(ı)z y(e)r kıl(ı)ntukda (e)kin (a)ra kişi oglı kıl(ı)nm(ı)ş</em></p>
           <p>Üstte mavi gök, altta yağız yer yaratıldığında, ikisinin arasında insanoğlu yaratılmış.</p>
         </blockquote>
@@ -63,15 +100,13 @@
         <ul>
           <li><a href="https://en.wikipedia.org/wiki/Orkhon_inscriptions">Orkhon inscriptions</a>, Wikipedia (İngilizce).</li>
           <li><a href="https://en.wikipedia.org/wiki/Old_Turkic_script">Old Turkic script</a>, Wikipedia (İngilizce).</li>
+          <li>Vilhelm Thomsen, <a href="https://archive.org/details/inscriptionsdel00thomgoog"><em>Inscriptions de l'Orkhon déchiffrées</em></a>, Helsinki 1896 (Fransızca). Kül Tigin'in ölçüleri ve satır sayıları: <a href="https://fr.wikisource.org/wiki/Inscriptions_de_l'Orkhon_d%C3%A9chiffr%C3%A9es/II._Transcription_et_traduction_des_textes_(monuments_I_et_II)">Wikisource'taki metin</a>.</li>
+          <li>Bilge Kağan'ın boyu: <a href="https://www.nxkg.org.cn/silukaogu/485.html">nxkg.org.cn</a> (Çince). Tonyukuk'un boyu: <a href="https://commons.wikimedia.org/wiki/File:TonyukukInscriptions_(2).jpg">alandaki tabelanın fotoğrafı</a>, Wikimedia Commons; <a href="https://www.arkeolojikhaber.com/haber-tonyukuk-yazitlari-bain-tsokto-yazitlari-16059/">Arkeolojik Haber</a>.</li>
+          <li>Tepedeki kabartma ve damga: Alyap, <a href="https://dergipark.org.tr/tr/download/article-file/136889">DergiPark makalesi</a>, 2014 (PDF).</li>
           <li>Daha fazla okuma: Talat Tekin, <em>Orhon Yazıtları</em>, Türk Dil Kurumu.</li>
         </ul>
         <p>Günümüz Türkçesine aktarım bu siteye aittir.</p>
       </section>
-
-      <footer>
-        Bütün ünlüler yazılır; eski yazıtlardaki kısaltmalar uygulanmaz. Geri çeviri yaklaşık bir okumadır.
-        · <a href="https://miiirac.dev">miiirac.dev</a>
-      </footer>
     </main>
     <aside aria-label="Günün bilgisi ve imza">
       <section class="bilgi" id="gunun-bilgisi">
@@ -79,7 +114,7 @@
         <h2>Orhun Yazıtları ne zaman çözüldü?</h2>
         <p>Yazıtlar 1889'da Nikolay Yadrintsev'in seferinde bulundu. Harfleri 1893'te Danimarkalı dil bilimci Vilhelm Thomsen çözdü.</p>
         <p class="kaynak">Kaynak: <a href="https://en.wikipedia.org/wiki/Orkhon_inscriptions" rel="noopener">Wikipedia, &quot;Orkhon inscriptions&quot;</a></p>
-        <a href="/orhun-yazitlari/">Devamı →</a>
+        <p class="daha"><a href="/orhun-yazitlari/">Devamı →</a> <a href="/gokturk-bilgileri/">Bütün bilgiler</a></p>
       </section>
       <figure class="imza">
         <img src="/imza.svg" alt="Mustafa Kemal Atatürk'ün imzası" width="572" height="205">
@@ -87,6 +122,15 @@
       </figure>
     </aside>
   </div>
+  <footer>
+    <nav class="alt" aria-label="Araçlar ve yazılar">
+      <div><p>Araçlar</p><ul><li><a href="/toplu-ceviri/">Toplu çeviri</a></li><li><a href="/gizli-mesaj/">Gizli mesaj</a></li><li><a href="/isim-karti/">İsim kartı ve mühür</a></li><li><a href="/ayni-yazilanlar/">Aynı yazılanlar</a></li><li><a href="/calisma-kagidi/">Çalışma kâğıdı</a></li></ul></div>
+      <div><p>Öğren</p><ul><li><a href="/gokturk-yazisi-nasil-cozuldu/">Yazı nasıl çözüldü?</a></li><li><a href="/dogru-bilinen-yanlislar/">Doğru bilinen yanlışlar</a></li><li><a href="/yazit-haritasi/">Yazıt haritası</a></li><li><a href="/gokturk-bilgileri/">Bütün bilgiler</a></li><li><a href="/harfler-kutu-gorunuyor/">Harfler kutu mu görünüyor?</a></li></ul></div>
+    </nav>
+    <p>Bütün ünlüler yazılır; eski yazıtlardaki kısaltmalar uygulanmaz. Geri çeviri yaklaşık bir okumadır.</p>
+    <p><a href="/en/" lang="en" hreflang="en">English</a> <a href="https://miiirac.dev">miiirac.dev</a></p>
+    <div class="motif" aria-hidden="true"><i>𐰀</i><i>𐰃</i><i>𐰆</i><i>𐰇</i><i>𐰉</i><i>𐰋</i><i>𐰑</i><i>𐰓</i><i>𐰍</i><i>𐰏</i><i>𐰴</i><i>𐰚</i><i>𐰞</i><i>𐰠</i><i>𐰣</i><i>𐰤</i><i>𐰺</i><i>𐰼</i><i>𐰽</i><i>𐰾</i><i>𐱃</i><i>𐱅</i><i>𐰖</i><i>𐰘</i><i>𐰲</i><i>𐰢</i><i>𐰯</i><i>𐱁</i><i>𐰔</i><i>𐰭</i><i>𐰨</i><i>𐰦</i><i>𐰡</i></div>
+  </footer>
   <script type="module" src="/gunun-bilgisi.js"></script>
 </body>
 </html>
