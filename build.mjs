@@ -22,7 +22,7 @@ const DIL = {
     yan: 'Günün bilgisi ve imza', imza: "Mustafa Kemal Atatürk'ün imzası",
     etiket: 'Türkçe yaz ya da Göktürk metni yapıştır', ipucu: 'Adını ya da bir cümle yaz', rastgele: 'Rastgele örnek', sayi: 'Sayıları yazıya çevir',
     isimEtiketi: 'Adını yaz', isim: 'Zeynep',
-    kopyala: 'Kopyala', paylas: 'Paylaş', indir: 'PNG indir', gorsel: 'Görseli kopyala', baglanti: 'Bağlantıyı kopyala', dinle: 'Dinle',
+    kopyala: 'Kopyala', paylas: 'Paylaş', indir: 'PNG indir', gorsel: 'Görseli kopyala', baglanti: 'Bağlantıyı kopyala',
     unluler: 'Ünlüler', ciftler: 'Kalın ve ince ünsüzler', tekler: 'Tek biçimli ünsüzler', birlesik: 'Birleşik harfler',
     kalin: 'kalın', ince: 'ince', harfKopyala: 'kopyala', ayrinti: 'Ayrıntı', harfEtiketi: ses => `${ses} harfini kopyala`,
     kural: 'Kalın biçim a, ı, o, u ile; ince biçim e, i, ö, ü ile kullanılır.',
@@ -34,7 +34,7 @@ const DIL = {
     dipnot: 'Every vowel is written; the abbreviations of the old inscriptions are not applied. Reading back to Latin letters is approximate.',
     yan: 'Signature', imza: 'Signature of Mustafa Kemal Atatürk',
     etiket: 'Type a name or a sentence, or paste Old Turkic text', ipucu: 'Type your name', rastgele: 'Random example',
-    kopyala: 'Copy', paylas: 'Share', indir: 'Download PNG', gorsel: 'Copy image', baglanti: 'Copy link', dinle: 'Listen',
+    kopyala: 'Copy', paylas: 'Share', indir: 'Download PNG', gorsel: 'Copy image', baglanti: 'Copy link',
     unluler: 'Vowels', ciftler: 'Back and front consonants', tekler: 'Single-form consonants', birlesik: 'Combined letters',
     kalin: 'back', ince: 'front', harfKopyala: 'copy', ayrinti: 'Details', harfEtiketi: ses => `Copy the letter ${ses}`,
     kural: 'The back form goes with a, ı, o, u; the front form with e, i, ö, ü.',
@@ -80,7 +80,6 @@ const cevirici = (dil, isim) => {
     <button type="button" id="kopyala" class="ana">${t.kopyala}</button>
     ${gorselDugmeleri(t)}
     <button type="button" id="baglanti">${t.baglanti}</button>
-    <button type="button" id="dinle" hidden>${t.dinle}</button>
   </div>
 </div>`;
 };

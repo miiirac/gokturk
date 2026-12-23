@@ -34,7 +34,7 @@ Tarih: 2026-12-23 · Dal: `yirmi-ozellik` · Durum: kullanıcı "her birini plan
 4. **Sayıları yazıya çevir.** Metinde sayı varsa düğme görünür ve kutudaki metni değiştirir (`1071` → `bin yetmiş bir`). Ayar değil, metin değiştiği için paylaşılan bağlantı da doğru kalır. `12:30`, `3,5`, `007` ve 15 basamaktan uzun sayılar olduğu gibi kalır; `1.000` bin okunur.
 5. **Başka Türk dilleri.** ə, ä → e; ñ, ň, ŋ → ng; ý → y; ž → ş. Metinde ə varsa Azerbaycan Türkçesi sayılır: x → k, q → g. ý ya da ň geçen kelimede y → ı (Türkmence); bütün metne uygulanmaz, yabancı bir ad Türkçe kelimeleri bozmasın. Alfabe sayfasına kısa bölüm.
 6. **Toplu çevirme** `/toplu-ceviri/`. Her satır bir isim; tablo, "Tabloyu kopyala" (sekme ayrılmış) ve CSV indirme. CSV: BOM'lu UTF-8, tırnak kaçışı, `= + - @` ile başlayan hücreye kesme işareti. Sınır 500 satır, aşılırsa söylenir.
-7. **Dinle.** `speechSynthesis`, `tr-TR`; Göktürk girilmişse yaklaşık Latin okunuşu okur. İkinci dokunuş durdurur. Türkçe ses yoksa düğmede söylenir.
+7. **Dinle** (yayından sonra kaldırıldı). `speechSynthesis`, `tr-TR`; Göktürk girilmişse yaklaşık Latin okunuşu okur. İkinci dokunuş durdurur. Türkçe ses yoksa düğmede söylenir.
 
 ### Eğlence ve paylaşım
 8. **Gizli mesaj** `/gizli-mesaj/`. Gönderen yazar, bağlantı alır (`#` + base64url). Açan kişi taşta yalnız Göktürk harflerini görür, tahmin yazar. Tahmin, aynı Göktürk yazımını veriyorsa doğrudur; böylece o/u ayrımı haksızlık yapmaz. Kelime kelime doğru/yanlış, "Cevabı göster". Sayfada "şifre değil, oyun" uyarısı. Bozuk bağlantı yeni mesaj ekranını açar.

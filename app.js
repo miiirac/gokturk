@@ -2,8 +2,8 @@
 import { toGokturk, toLatin, sayiyiYaz } from '/ceviri.js';
 import { ORNEKLER } from '/kelimeler.js';
 import { tasaDiz } from '/araclar.js';
-import { $, dil, YAZI, flash, kopyalaBtn, gorselDugmeleri, metinCiz, ayracliYaz, olcucu, otYazi } from '/ortak.js';
-const girdi = $('#girdi'), cikti = $('#cikti'), kopyala = $('#kopyala'), baglanti = $('#baglanti'), dinle = $('#dinle');
+import { $, dil, kopyalaBtn, gorselDugmeleri, metinCiz, ayracliYaz, olcucu, otYazi } from '/ortak.js';
+const girdi = $('#girdi'), cikti = $('#cikti'), kopyala = $('#kopyala'), baglanti = $('#baglanti');
 const alan = $('#cevir'), tasYazi = $('#tas-yazi'), yuz = tasYazi.parentElement;
 const rastgele = $('#rastgele'), sayi = $('#sayi');
 const OT = /[\u{10C00}-\u{10C4F}]/u, ornekler = ORNEKLER[dil];
@@ -52,12 +52,10 @@ function yaz(metin) {
   history.replaceState(null, '', '#' + encodeURIComponent(girdi.value));
   history.pushState(null, '', '#' + encodeURIComponent(metin));
   girdi.value = metin;
-  window.speechSynthesis?.cancel();
   cevir();
 }
 girdi.addEventListener('input', () => {
   history.replaceState(null, '', girdi.value ? '#' + encodeURIComponent(girdi.value) : location.pathname);
-  window.speechSynthesis?.cancel();
   cevir();
 });
 addEventListener('hashchange', () => { // site açıkken başka bir bağlantıya gidilirse ya da Geri'ye basılırsa
@@ -84,21 +82,3 @@ sayi?.addEventListener('click', () => { yaz(sayiyiYaz(girdi.value)); girdi.focus
 kopyala.addEventListener('click', () => kopyalaBtn(kopyala, cikti.value));
 baglanti.addEventListener('click', () => kopyalaBtn(baglanti, location.origin + location.pathname + '#' + encodeURIComponent(girdi.value)));
 gorselDugmeleri({ indir: $('#indir'), gorsel: $('#gorsel'), paylas: $('#paylas') }, () => metinCiz(cikti.value.trim(), cikti.dir === 'rtl'));
-
-if (window.speechSynthesis) {
-  const ad = dinle.textContent;
-  dinle.hidden = false;
-  speechSynthesis.getVoices(); // liste bazı tarayıcılarda ilk istekten sonra dolar
-  addEventListener('pagehide', () => speechSynthesis.cancel());
-  dinle.addEventListener('click', () => {
-    if (speechSynthesis.speaking || speechSynthesis.pending) return speechSynthesis.cancel();
-    const sesler = speechSynthesis.getVoices();
-    const ses = sesler.find(s => s.lang.toLowerCase().split(/[-_]/)[0] === dil);
-    if (sesler.length && !ses) return flash(dinle, YAZI.sesYok);
-    const geri = cikti.dir === 'ltr';
-    const s = Object.assign(new SpeechSynthesisUtterance(geri ? cikti.value : girdi.value), { lang: dil === 'en' ? 'en-US' : 'tr-TR', voice: ses ?? null });
-    s.onstart = () => (dinle.textContent = YAZI.durdur);
-    s.onend = s.onerror = () => (dinle.textContent = ad);
-    speechSynthesis.speak(s);
-  });
-}

@@ -5,8 +5,8 @@ import { kaydir, tasaDiz } from '/araclar.js';
 export const $ = s => document.querySelector(s);
 export const dil = document.documentElement.lang;
 export const YAZI = dil === 'en'
-  ? { kopyalandi: 'Copied', kopyalanamadi: 'Could not copy', uzun: 'Text too long', paylasilamadi: 'Could not share', tekrar: 'Tap again', sesYok: 'No voice found', durdur: 'Stop' }
-  : { kopyalandi: 'Kopyalandı', kopyalanamadi: 'Kopyalanamadı', uzun: 'Metin çok uzun', paylasilamadi: 'Paylaşılamadı', tekrar: 'Yeniden dokun', sesYok: 'Türkçe ses yok', durdur: 'Durdur' };
+  ? { kopyalandi: 'Copied', kopyalanamadi: 'Could not copy', uzun: 'Text too long', paylasilamadi: 'Could not share', tekrar: 'Tap again' }
+  : { kopyalandi: 'Kopyalandı', kopyalanamadi: 'Kopyalanamadı', uzun: 'Metin çok uzun', paylasilamadi: 'Paylaşılamadı', tekrar: 'Yeniden dokun' };
 
 export const flash = (btn, text) => {
   btn.dataset.ad ??= btn.textContent; // asıl yazı bir kez saklanır; peş peşe tıklama geçici yazıyı kalıcı yapmasın
